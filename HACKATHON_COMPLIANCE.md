@@ -18,11 +18,13 @@ The only project repository used here is `pallets/click`, from `https://github.c
 - Result: exit code 0; 1,991 passed, 24 skipped, 31,000 deselected, 1 xfailed.
 - ContractForge source discovery completed and wrote `evidence/capabilities.json`. Its 166 entries are candidate observations only, not validated or novel features.
 - Harbor `0.25.0` and pytest `9.2.0` are installed in the task environment.
+- A temporary Harbor-generated format probe passed Harbor `0.25.0` static lint through `package_validation.py`. This probe was stored outside the project and is not a Click task or package-validity result.
 
 ## Open gates
 
 - The registered-participant guide and task-interface specification are not present in this checkout or the connected Drive/Library search results. Public-page requirements are not a substitute for that specification.
 - Docker is unavailable in the execution environment. No Harbor task image build, oracle run, or Harbor verifier run has been performed.
+- `package_validation.py` performs static Harbor lint only and reports `runtime_validation: not_run`; it does not certify task solvability.
 - No task packages are marked valid or complete. Before that claim is made, each package needs to pass Harbor's static checks and the required execution checks, including reference-solution, feature-test, and regression validation.
 - Candidate novelty has not been confirmed. Check each proposed change against the pinned Click version and relevant upstream history before accepting it as a task.
 - No model evaluation results have been generated.

@@ -42,6 +42,14 @@ python -m pytest -q test_contracts.py test_discovery.py test_symbolic.py
 
 Harbor task authoring and execution use the installed Harbor `0.25.x` CLI. The eventual packages must follow the participant-provided task interface as well as Harbor's task format; the interface must be inspected before package generation.
 
+For a directory containing Harbor tasks, run the static package gate with:
+
+```bash
+python package_validation.py /path/to/tasks
+```
+
+It checks the Harbor version and runs `harbor lint --json`. Its success means only that Harbor's static checks passed; it does not run the reference solution, verifier, or model agent.
+
 ## Compliance and validation
 
 Each task must identify its starting repository version and contain clear requirements, a working reference implementation, feature tests, and regression checks. Validation must show that the reference implementation passes, feature tests fail for missing or incorrect behavior, and the existing regression suite remains green. See `HACKATHON_COMPLIANCE.md` for the verified requirements and current evidence gaps.
