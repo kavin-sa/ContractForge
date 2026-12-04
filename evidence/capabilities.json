@@ -1,0 +1,2595 @@
+{
+  "base_commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+  "candidates": [
+    {
+      "symbol": "Option.get_help_extra",
+      "file": "src/click/core.py",
+      "line": 3383,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "self.show_envvar",
+        "self.show_default is not None",
+        "show_default_is_str or (show_default and default_value not in (None, UNSET))",
+        "isinstance(self.type, types._NumberRangeBase) and (not (self.count and self.type.min == 0 and (self.type.max is None)))",
+        "self.required",
+        "envvar is None",
+        "envvar is not None",
+        "isinstance(self.show_default, str)",
+        "ctx.show_default is not None",
+        "show_default_is_str",
+        "default_string",
+        "range_str",
+        "self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name",
+        "isinstance(envvar, str)",
+        "isinstance(default_value, (list, tuple))",
+        "isinstance(default_value, enum.Enum)",
+        "inspect.isfunction(default_value)",
+        "self.is_bool_flag and self.secondary_opts",
+        "self.is_bool_flag and (not self.secondary_opts) and (not default_value)",
+        "isinstance(default_value, str) and default_value == ''"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 20
+    },
+    {
+      "symbol": "Context.__init__",
+      "file": "src/click/core.py",
+      "line": 340,
+      "parameters": "self, command: Command, parent: Context | None=None, info_name: str | None=None, obj: t.Any | None=None, auto_envvar_prefix: str | None=None, default_map: cabc.MutableMapping[str, t.Any] | None=None, terminal_width: int | None=None, max_content_width: int | None=None, resilient_parsing: bool=False, allow_extra_args: bool | None=None, allow_interspersed_args: bool | None=None, ignore_unknown_options: bool | None=None, help_option_names: list[str] | None=None, token_normalize_func: t.Callable[[str], str] | None=None, color: bool | None=None, show_default: bool | None=None",
+      "conditions": [
+        "obj is None and parent is not None",
+        "default_map is None and info_name is not None and (parent is not None) and (parent.default_map is not None)",
+        "terminal_width is None and parent is not None",
+        "max_content_width is None and parent is not None",
+        "allow_extra_args is None",
+        "allow_interspersed_args is None",
+        "ignore_unknown_options is None",
+        "help_option_names is None",
+        "token_normalize_func is None and parent is not None",
+        "auto_envvar_prefix is None",
+        "auto_envvar_prefix is not None",
+        "color is None and parent is not None",
+        "show_default is None and parent is not None",
+        "parent is not None",
+        "parent is not None and parent.auto_envvar_prefix is not None and (self.info_name is not None)"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 15
+    },
+    {
+      "symbol": "version_option",
+      "file": "src/click/decorators.py",
+      "line": 421,
+      "parameters": "version: str | None=None, *param_decls: str, package_name: str | None=None, prog_name: str | None=None, message: str | None=None, **kwargs: t.Any",
+      "conditions": [
+        "message is None",
+        "version is None and package_name is None",
+        "not param_decls",
+        "f_globals is not None",
+        "not value or ctx.resilient_parsing",
+        "prog_name is None",
+        "version is None and package_name is not None",
+        "version is None",
+        "package_name == '__main__'",
+        "package_name",
+        "len(distributions) == 1",
+        "len(distributions) > 1"
+      ],
+      "exceptions": [
+        "RuntimeError(f'Could not determine the version for {package_name!r} automatically.')",
+        "RuntimeError(f\"{package_name!r} maps to multiple installed distributions ({', '.join(distributions)}). Pass 'package_name' to disambiguate.\")",
+        "RuntimeError(f\"{package_name!r} is not installed. Try passing 'package_name' instead.\")"
+      ],
+      "documentation": "Add a ``--version`` option which immediately prints the version\nnumber and exits the program.\n\nIf ``version`` is not provided, Click will try to detect it using\n:func:`importlib.metadata.version` to get the version for the\n``package_name``.\n\nIf ``package_name`` is not provided, Click will try to detect it by\ninspecting the stack frames. If the detected (or given) name does\nnot match an installed distribution, Click resolves it as an import\n(top-level module) name via\n:func:`importlib.metadata.packages_distributions`, so e.g. ``PIL``\nresolves to the ``Pillow`` distribution.\n\n.. note::\n    The parameters and message variables accepted by this option are\n    frozen: no new slots will be added, to keep the common case simple\n    and predictable. If you need values it does not expose, such as a\n    file path, the Python version, or git metadata, use\n    :func:`custom_version_option` to render the output yourself.\n\n    Rationale: `discussion #3527\n    <https://github.com/pallets/click/discussions/3527>`_.\n\n:param version: The version number to show. If not provided, Click\n    will try to detect it.\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--version\"``.\n:param package_name: The package name to detect the version from. If\n    not provided, Click will try to detect it.\n:param prog_name: The name of the CLI to show in the message. If not\n    provided, it will be detected from the command.\n:param message: The message to show. The values ``%(prog)s``,\n    ``%(package)s``, and ``%(version)s`` are available. Defaults to\n    ``\"%(prog)s, version %(version)s\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.\n:raise RuntimeError: ``version`` could not be detected.\n\n.. versionchanged:: 8.0\n    Add the ``package_name`` parameter, and the ``%(package)s``\n    value for messages.\n\n.. versionchanged:: 8.0\n    Use :mod:`importlib.metadata` instead of ``pkg_resources``. The\n    version is detected based on the package name, not the entry\n    point name. The Python package name must match the installed\n    package name, or be passed with ``package_name=``.\n\n.. versionchanged:: 8.4.2\n    When ``package_name`` does not match an installed distribution,\n    Click now resolves it as an import (top-level module).",
+      "status": "candidate_only",
+      "score": 15
+    },
+    {
+      "symbol": "open_stream",
+      "file": "src/click/_compat.py",
+      "line": 374,
+      "parameters": "filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', atomic: bool=False",
+      "conditions": [
+        "os.fsdecode(filename) == '-'",
+        "not atomic",
+        "'a' in mode",
+        "'x' in mode",
+        "'w' not in mode",
+        "binary",
+        "perm is not None",
+        "any((m in mode for m in ['w', 'a', 'x']))",
+        "binary",
+        "binary",
+        "e.errno == errno.EEXIST or (os.name == 'nt' and e.errno == errno.EACCES and os.path.isdir(e.filename) and os.access(e.filename, os.W_OK))"
+      ],
+      "exceptions": [
+        "ValueError(\"Appending to an existing file is not supported, because that would involve an expensive `copy`-operation to a temporary file. Open the file in normal `w`-mode and copy explicitly if that's what you're after.\")",
+        "ValueError('Use the `overwrite`-parameter instead.')",
+        "ValueError('Atomic writes only make sense with `w`-mode.')"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 14
+    },
+    {
+      "symbol": "open_url",
+      "file": "src/click/_termui_impl.py",
+      "line": 799,
+      "parameters": "url: str, wait: bool=False, locate: bool=False",
+      "conditions": [
+        "sys.platform == 'darwin'",
+        "url.startswith('file://')",
+        "wait",
+        "locate",
+        "WIN",
+        "locate",
+        "wait",
+        "locate",
+        "CYGWIN",
+        "url.startswith(('http://', 'https://')) and (not locate) and (not wait)",
+        "locate",
+        "wait"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 12
+    },
+    {
+      "symbol": "style",
+      "file": "src/click/termui.py",
+      "line": 641,
+      "parameters": "text: t.Any, fg: int | tuple[int, int, int] | str | None=None, bg: int | tuple[int, int, int] | str | None=None, bold: bool | None=None, dim: bool | None=None, underline: bool | None=None, overline: bool | None=None, italic: bool | None=None, blink: bool | None=None, reverse: bool | None=None, strikethrough: bool | None=None, reset: bool=True",
+      "conditions": [
+        "not isinstance(text, str)",
+        "fg is not None",
+        "bg is not None",
+        "bold is not None",
+        "dim is not None",
+        "underline is not None",
+        "overline is not None",
+        "italic is not None",
+        "blink is not None",
+        "reverse is not None",
+        "strikethrough is not None",
+        "reset"
+      ],
+      "exceptions": [],
+      "documentation": "Styles a text with ANSI styles and returns the new string.  By\ndefault the styling is self contained which means that at the end\nof the string a reset code is issued.  This can be prevented by\npassing ``reset=False``.\n\nExamples::\n\n    click.echo(click.style('Hello World!', fg='green'))\n    click.echo(click.style('ATTENTION!', blink=True))\n    click.echo(click.style('Some things', reverse=True, fg='cyan'))\n    click.echo(click.style('More colors', fg=(255, 12, 128), bg=117))\n\nSupported color names:\n\n* ``black`` (might be a gray)\n* ``red``\n* ``green``\n* ``yellow`` (might be an orange)\n* ``blue``\n* ``magenta``\n* ``cyan``\n* ``white`` (might be light gray)\n* ``bright_black``\n* ``bright_red``\n* ``bright_green``\n* ``bright_yellow``\n* ``bright_blue``\n* ``bright_magenta``\n* ``bright_cyan``\n* ``bright_white``\n* ``reset`` (reset the color code only)\n\nIf the terminal supports it, color may also be specified as:\n\n-   An integer in the interval [0, 255]. The terminal must support\n    8-bit/256-color mode.\n-   An RGB tuple of three integers in [0, 255]. The terminal must\n    support 24-bit/true-color mode.\n\nSee https://en.wikipedia.org/wiki/ANSI_color and\nhttps://gist.github.com/XVilka/8346728 for more information.\n\n:param text: the string to style with ansi codes.\n:param fg: if provided this will become the foreground color.\n:param bg: if provided this will become the background color.\n:param bold: if provided this will enable or disable bold mode.\n:param dim: if provided this will enable or disable dim mode.  This is\n            badly supported.\n:param underline: if provided this will enable or disable underline.\n:param overline: if provided this will enable or disable overline.\n:param italic: if provided this will enable or disable italic.\n:param blink: if provided this will enable or disable blinking.\n:param reverse: if provided this will enable or disable inverse\n                rendering (foreground becomes background and the\n                other way round).\n:param strikethrough: if provided this will enable or disable\n    striking through text.\n:param reset: by default a reset-all code is added at the end of the\n              string which means that styles do not carry over.  This\n              can be disabled to compose styles.\n\n.. versionchanged:: 8.5.0\n    All invalid color values raise :exc:`ValueError`. 256-color index\n    ``0`` is no longer ignored.\n\n.. versionchanged:: 8.0\n    A non-string ``message`` is converted to a string.\n\n.. versionchanged:: 8.0\n   Added support for 256 and RGB color codes.\n\n.. versionchanged:: 8.0\n    Added the ``strikethrough``, ``italic``, and ``overline``\n    parameters.\n\n.. versionchanged:: 7.0\n    Added support for bright colors.\n\n.. versionadded:: 2.0",
+      "status": "candidate_only",
+      "score": 12
+    },
+    {
+      "symbol": "CliRunner.invoke",
+      "file": "src/click/testing.py",
+      "line": 596,
+      "parameters": "self, cli: Command, args: str | cabc.Sequence[str] | None=None, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, catch_exceptions: bool | None=None, color: bool=False, **extra: t.Any",
+      "conditions": [
+        "catch_exceptions is None",
+        "self.capture == 'fd'",
+        "cap_out is not None and cap_err is not None",
+        "isinstance(args, str)",
+        "cap_out is not None and cap_err is not None",
+        "e_code is None",
+        "e_code != 0",
+        "not isinstance(e_code, int)",
+        "not catch_exceptions",
+        "fd_out",
+        "fd_err"
+      ],
+      "exceptions": [],
+      "documentation": "Invokes a command in an isolated environment.  The arguments are\nforwarded directly to the command line script, the `extra` keyword\narguments are passed to the :meth:`~clickpkg.Command.main` function of\nthe command.\n\nThis returns a :class:`Result` object.\n\n:param cli: the command to invoke\n:param args: the arguments to invoke. It may be given as an iterable\n             or a string. When given as string it will be interpreted\n             as a Unix shell command. More details at\n             :func:`shlex.split`.\n:param input: the input data for `sys.stdin`.\n:param env: the environment overrides.\n:param catch_exceptions: Whether to catch any other exceptions than\n                         ``SystemExit``. If :data:`None`, the value\n                         from :class:`CliRunner` is used.\n:param extra: the keyword arguments to pass to :meth:`main`.\n:param color: whether the output should contain color codes. The\n              application can still override this explicitly.\n\n.. versionadded:: 8.2\n    The result object has the ``output_bytes`` attribute with\n    the mix of ``stdout_bytes`` and ``stderr_bytes``, as the user would\n    see it in its terminal.\n\n.. versionchanged:: 8.2\n    The result object always returns the ``stderr_bytes`` stream.\n\n.. versionchanged:: 8.0\n    The result object has the ``return_value`` attribute with\n    the value returned from the invoked command.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionchanged:: 3.0\n    Added the ``catch_exceptions`` parameter.\n\n.. versionchanged:: 3.0\n    The result object has the ``exc_info`` attribute with the\n    traceback if available.",
+      "status": "candidate_only",
+      "score": 11
+    },
+    {
+      "symbol": "Group.__init__",
+      "file": "src/click/core.py",
+      "line": 1708,
+      "parameters": "self, name: str | None=None, commands: cabc.MutableMapping[str, Command] | cabc.Sequence[Command] | None=None, invoke_without_command: bool=False, no_args_is_help: bool | None=None, subcommand_metavar: str | None=None, chain: bool=False, result_callback: t.Callable[..., t.Any] | None=None, **kwargs: t.Any",
+      "conditions": [
+        "commands is None",
+        "no_args_is_help is None",
+        "subcommand_metavar is None",
+        "self.chain",
+        "isinstance(commands, abc.Sequence)",
+        "chain",
+        "invoke_without_command",
+        "invoke_without_command",
+        "isinstance(param, Argument) and (not param.required)"
+      ],
+      "exceptions": [
+        "RuntimeError('A group in chain mode cannot have optional arguments.')"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 10
+    },
+    {
+      "symbol": "prompt",
+      "file": "src/click/termui.py",
+      "line": 168,
+      "parameters": "text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, value_proc: t.Callable[[str], V] | None=None, prompt_suffix: str=': ', show_default: bool | str=True, err: bool=False, show_choices: bool=True",
+      "conditions": [
+        "value_proc is None",
+        "confirmation_prompt",
+        "confirmation_prompt is True",
+        "not confirmation_prompt",
+        "value == value2",
+        "value",
+        "value2 or is_empty",
+        "hide_input",
+        "default is not None"
+      ],
+      "exceptions": [
+        "Abort()"
+      ],
+      "documentation": "Prompts a user for input.  This is a convenience function that can\nbe used to prompt a user for input later.\n\nIf the user aborts the input by sending an interrupt signal, this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the text to show for the prompt.\n:param default: the default value to use if no input happens.  If this\n                is not given it will prompt until it's aborted.\n:param hide_input: if this is set to true then the input value will\n                   be hidden.\n:param confirmation_prompt: Prompt a second time to confirm the\n    value. Can be set to a string instead of ``True`` to customize\n    the message.\n:param type: the type to use to check the value against.\n:param value_proc: if this parameter is provided it's a function that\n                   is invoked instead of the type conversion to\n                   convert a value.\n:param prompt_suffix: a suffix that should be added to the prompt.\n:param show_default: shows or hides the default value in the prompt.\n                     If this value is a string, it shows that string\n                     in parentheses instead of the actual value.\n:param err: if set to true the file defaults to ``stderr`` instead of\n            ``stdout``, the same as with echo.\n:param show_choices: Show or hide choices if the passed type is a Choice.\n                     For example if type is a Choice of either day or week,\n                     show_choices is true and text is \"Group by\" then the\n                     prompt will be \"Group by (day, week): \".\n\n.. versionchanged:: 8.5.0\n    Generically typed: the return type is narrowed by ``type``,\n    ``value_proc``, or ``default`` instead of being ``Any``. Runtime\n    behavior is unchanged.\n\n.. versionchanged:: 8.3.3\n    ``show_default`` can be a string to show a custom value instead\n    of the actual default, matching the help text behavior.\n\n.. versionchanged:: 8.3.1\n    A space is no longer appended to the prompt.\n\n.. versionadded:: 8.0\n    ``confirmation_prompt`` can be a custom string.\n\n.. versionadded:: 7.0\n    Added the ``show_choices`` parameter.\n\n.. versionadded:: 6.0\n    Added unicode support for cmd.exe on Windows.\n\n.. versionadded:: 4.0\n    Added the `err` parameter.",
+      "status": "candidate_only",
+      "score": 10
+    },
+    {
+      "symbol": "CliRunner.isolation",
+      "file": "src/click/testing.py",
+      "line": 399,
+      "parameters": "self, input: str | bytes | t.IO[t.Any] | None=None, env: cabc.Mapping[str, str | None] | None=None, color: bool=False",
+      "conditions": [
+        "self.echo_stdin",
+        "self.echo_stdin",
+        "echo",
+        "color is None",
+        "stdin is None",
+        "stdout is None",
+        "value is None",
+        "value is None"
+      ],
+      "exceptions": [
+        "EOFError()",
+        "EOFError()"
+      ],
+      "documentation": "A context manager that sets up the isolation for invoking of a\ncommand line tool.  This sets up `<stdin>` with the given input data\nand `os.environ` with the overrides from the given dictionary.\nThis also rebinds some internals in Click to be mocked (like the\nprompt functionality).\n\nThis is automatically done in the :meth:`invoke` method.\n\n:param input: the input stream to put into `sys.stdin`.\n:param env: the environment overrides as dictionary.\n:param color: whether the output should contain color codes. The\n              application can still override this explicitly.\n\n.. versionadded:: 8.2\n    An additional output stream is returned, which is a mix of\n    `<stdout>` and `<stderr>` streams.\n\n.. versionchanged:: 8.2\n    Always returns the `<stderr>` stream.\n\n.. versionchanged:: 8.0\n    `<stderr>` is opened with ``errors=\"backslashreplace\"``\n    instead of the default ``\"strict\"``.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.",
+      "status": "candidate_only",
+      "score": 10
+    },
+    {
+      "symbol": "convert_type",
+      "file": "src/click/types.py",
+      "line": 1341,
+      "parameters": "ty: t.Any | None=None, default: t.Any | None=None",
+      "conditions": [
+        "isinstance(guessed, tuple)",
+        "isinstance(guessed, ParamType)",
+        "guessed is str or guessed is None",
+        "guessed is int",
+        "guessed is float",
+        "guessed is bool",
+        "is_guessed",
+        "__debug__",
+        "issubclass(guessed, ParamType)"
+      ],
+      "exceptions": [
+        "AssertionError(f'Attempted to use an uninstantiated parameter type ({guessed}).')"
+      ],
+      "documentation": "Find the most appropriate :class:`ParamType` for the given Python\ntype. If the type isn't provided, it can be inferred from a default\nvalue.",
+      "status": "candidate_only",
+      "score": 10
+    },
+    {
+      "symbol": "Command.main",
+      "file": "src/click/core.py",
+      "line": 1484,
+      "parameters": "self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: bool=True, windows_expand_args: bool=True, **extra: t.Any",
+      "conditions": [
+        "args is None",
+        "prog_name is None",
+        "os.name == 'nt' and windows_expand_args",
+        "standalone_mode",
+        "not standalone_mode",
+        "not standalone_mode",
+        "not standalone_mode",
+        "e.errno == errno.EPIPE"
+      ],
+      "exceptions": [
+        "Abort()"
+      ],
+      "documentation": "This is the way to invoke a script with all the bells and\nwhistles as a command line application.  This will always terminate\nthe application after a call.  If this is not wanted, ``SystemExit``\nneeds to be caught.\n\nThis method is also available by directly calling the instance of\na :class:`Command`.\n\n:param args: the arguments that should be used for parsing.  If not\n             provided, ``sys.argv[1:]`` is used.\n:param prog_name: the program name that should be used.  By default\n                  the program name is constructed by taking the file\n                  name from ``sys.argv[0]``.\n:param complete_var: the environment variable that controls the\n                     bash completion support.  The default is\n                     ``\"_<prog_name>_COMPLETE\"`` with prog_name in\n                     uppercase.\n:param standalone_mode: the default behavior is to invoke the script\n                        in standalone mode.  Click will then\n                        handle exceptions and convert them into\n                        error messages and the function will never\n                        return but shut down the interpreter.  If\n                        this is set to `False` they will be\n                        propagated to the caller and the return\n                        value of this function is the return value\n                        of :meth:`invoke`.\n:param windows_expand_args: Expand glob patterns, user dir, and\n    env vars in command line args on Windows.\n:param extra: extra keyword arguments are forwarded to the context\n              constructor.  See :class:`Context` for more information.\n\n.. versionchanged:: 8.0.1\n    Added the ``windows_expand_args`` parameter to allow\n    disabling command line arg expansion on Windows.\n\n.. versionchanged:: 8.0\n    When taking arguments from ``sys.argv`` on Windows, glob\n    patterns, user dir, and env vars are expanded.\n\n.. versionchanged:: 3.0\n   Added the ``standalone_mode`` parameter.",
+      "status": "candidate_only",
+      "score": 9
+    },
+    {
+      "symbol": "Option.get_help_record",
+      "file": "src/click/core.py",
+      "line": 3338,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "self.hidden",
+        "self.secondary_opts",
+        "'envvars' in extra",
+        "'default' in extra",
+        "'range' in extra",
+        "'required' in extra",
+        "extra_items",
+        "any_slashes",
+        "not self.is_flag and (not self.count)"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 9
+    },
+    {
+      "symbol": "command",
+      "file": "src/click/decorators.py",
+      "line": 168,
+      "parameters": "name: str | _AnyCallable | None=None, cls: type[CmdType] | None=None, **attrs: t.Any",
+      "conditions": [
+        "callable(name)",
+        "cls is None",
+        "func is not None",
+        "isinstance(f, Command)",
+        "attrs.get('help') is None",
+        "t.TYPE_CHECKING",
+        "name is not None",
+        "sep and suffix in {'command', 'cmd', 'group', 'grp'}"
+      ],
+      "exceptions": [
+        "TypeError('Attempted to convert a callback into a command twice.')"
+      ],
+      "documentation": "Creates a new :class:`Command` and uses the decorated function as\ncallback.  This will also automatically attach all decorated\n:func:`option`\\s and :func:`argument`\\s as parameters to the command.\n\nThe name of the command defaults to the name of the function, converted to\nlowercase, with underscores ``_`` replaced by dashes ``-``, and the suffixes\n``_command``, ``_cmd``, ``_group``, and ``_grp`` are removed. For example,\n``init_data_command`` becomes ``init-data``.\n\nAll keyword arguments are forwarded to the underlying command class.\nFor the ``params`` argument, any decorated params are appended to\nthe end of the list.\n\nOnce decorated the function turns into a :class:`Command` instance\nthat can be invoked as a command line utility or be attached to a\ncommand :class:`Group`.\n\n:param name: The name of the command. Defaults to modifying the function's\n    name as described above.\n:param cls: The command class to create. Defaults to :class:`Command`.\n\n.. versionchanged:: 8.2\n    The suffixes ``_command``, ``_cmd``, ``_group``, and ``_grp`` are\n    removed when generating the name.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses.\n\n.. versionchanged:: 8.1\n    The ``params`` argument can be used. Decorated params are\n    appended to the end of the list.",
+      "status": "candidate_only",
+      "score": 9
+    },
+    {
+      "symbol": "MissingParameter.format_message",
+      "file": "src/click/exceptions.py",
+      "line": 184,
+      "parameters": "self",
+      "conditions": [
+        "self.param_hint is not None",
+        "param_type is None and self.param is not None",
+        "self.param is not None",
+        "param_type == 'argument'",
+        "self.param is not None",
+        "msg_extra",
+        "param_type == 'option'",
+        "msg",
+        "param_type == 'parameter'"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 9
+    },
+    {
+      "symbol": "echo",
+      "file": "src/click/utils.py",
+      "line": 252,
+      "parameters": "message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None",
+      "conditions": [
+        "file is None",
+        "nl",
+        "not out",
+        "isinstance(out, (bytes, bytearray))",
+        "err",
+        "file is None",
+        "isinstance(out, str)",
+        "binary_file is not None",
+        "should_strip_ansi(file, resolve_color_default(color))"
+      ],
+      "exceptions": [],
+      "documentation": "Print a message and newline to stdout or a file. This should be\nused instead of :func:`print` because it provides better support\nfor different data, files, and environments.\n\nCompared to :func:`print`, this does the following:\n\n-   Ensures that the output encoding is not misconfigured on Linux.\n-   Supports Unicode in the Windows console.\n-   Supports writing to binary outputs, and supports writing bytes\n    to text outputs.\n-   Removes ANSI color and style codes if the output does not look\n    like an interactive terminal.\n-   Always flushes the output.\n\n:param message: The string or bytes to output. Other objects are\n    converted to strings.\n:param file: The file to write to. Defaults to ``stdout``.\n:param err: Write to ``stderr`` instead of ``stdout``.\n:param nl: Print a newline after the message. Enabled by default.\n:param color: Force showing or hiding colors and other styles. By\n    default Click will remove color if the output does not look like\n    an interactive terminal.\n\n.. versionchanged:: 8.5.0\n    Colorama is no longer used for color on Windows.\n\n.. versionchanged:: 6.0\n    Support Unicode output on the Windows console. Click does not\n    modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``\n    will still not support Unicode.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionadded:: 3.0\n    Added the ``err`` parameter.\n\n.. versionchanged:: 2.0\n    Support colors on Windows if colorama is installed.",
+      "status": "candidate_only",
+      "score": 9
+    },
+    {
+      "symbol": "ProgressBar.render_progress",
+      "file": "src/click/_termui_impl.py",
+      "line": 250,
+      "parameters": "self",
+      "conditions": [
+        "self.hidden",
+        "not self._is_atty",
+        "self.autowidth",
+        "self.max_width is not None",
+        "self.max_width is None or self.max_width < line_len",
+        "line != self._last_line",
+        "self._last_line != self.label",
+        "new_width < old_width and self.max_width is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 8
+    },
+    {
+      "symbol": "Parameter.type_cast_value",
+      "file": "src/click/core.py",
+      "line": 2529,
+      "parameters": "self, ctx: Context, value: t.Any",
+      "conditions": [
+        "value is None",
+        "self.nargs == 1 or self.type.is_composite",
+        "self.multiple",
+        "self.multiple or self.nargs == -1",
+        "self.nargs == -1",
+        "len(value) != self.nargs"
+      ],
+      "exceptions": [
+        "BadParameter(_('Value must be an iterable.'), ctx=ctx, param=self)",
+        "BadParameter(ngettext('Takes {nargs} values but 1 was given.', 'Takes {nargs} values but {len} were given.', len(value)).format(nargs=self.nargs, len=len(value)), ctx=ctx, param=self)"
+      ],
+      "documentation": "Convert and validate a value against the parameter's\n:attr:`type`, :attr:`multiple`, and :attr:`nargs`.",
+      "status": "candidate_only",
+      "score": 8
+    },
+    {
+      "symbol": "Path.convert",
+      "file": "src/click/types.py",
+      "line": 1146,
+      "parameters": "self, value: str | os.PathLike[str], param: Parameter | None, ctx: Context | None",
+      "conditions": [
+        "not is_dash",
+        "self.resolve_path",
+        "not self.file_okay and stat.S_ISREG(st.st_mode)",
+        "not self.dir_okay and stat.S_ISDIR(st.st_mode)",
+        "self.readable and (not os.access(rv, os.R_OK))",
+        "self.writable and (not os.access(rv, os.W_OK))",
+        "self.executable and (not os.access(value, os.X_OK))",
+        "not self.exists"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 8
+    },
+    {
+      "symbol": "ProgressBar.__init__",
+      "file": "src/click/_termui_impl.py",
+      "line": 44,
+      "parameters": "self, iterable: cabc.Iterable[V] | None, length: int | None=None, fill_char: str='#', empty_char: str=' ', bar_template: str='%(bar)s', info_sep: str='  ', hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, item_show_func: t.Callable[[V | None], str | None] | None=None, label: str | None=None, file: t.TextIO | None=None, color: bool | None=None, update_min_steps: int=1, width: int=30",
+      "conditions": [
+        "file is None",
+        "length is None",
+        "iterable is None",
+        "file is None",
+        "length == -1",
+        "length is None"
+      ],
+      "exceptions": [
+        "TypeError('iterable or length is required')"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 7
+    },
+    {
+      "symbol": "Option.__init__",
+      "file": "src/click/core.py",
+      "line": 2951,
+      "parameters": "self, param_decls: cabc.Sequence[str] | None=None, show_default: bool | str | None=None, prompt: bool | str=False, confirmation_prompt: bool | str=False, prompt_required: bool=True, hide_input: bool=False, is_flag: bool | None=None, flag_value: t.Any=UNSET, multiple: bool=False, count: bool=False, allow_from_autoenv: bool=True, type: types.ParamType[t.Any] | t.Any | None=None, help: str | None=None, hidden: bool=False, show_choices: bool=True, show_envvar: bool=False, deprecated: bool | str=False, **attrs: t.Any",
+      "conditions": [
+        "help",
+        "prompt is True",
+        "deprecated",
+        "count and self.default is UNSET",
+        "not self.name",
+        "prompt is False"
+      ],
+      "exceptions": [
+        "TypeError(\"'name' is required with 'prompt=True'.\")"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 7
+    },
+    {
+      "symbol": "Parameter.__init__",
+      "file": "src/click/core.py",
+      "line": 2299,
+      "parameters": "self, param_decls: cabc.Sequence[str] | None=None, type: types.ParamType[t.Any] | t.Any | None=None, required: bool=False, default: t.Any | t.Callable[[], t.Any] | None=UNSET, callback: t.Callable[[Context, Parameter, t.Any], t.Any] | None=None, nargs: int | None=None, multiple: bool=False, metavar: str | None=None, expose_value: bool=True, is_eager: bool=False, envvar: str | cabc.Sequence[str] | None=None, shell_complete: t.Callable[[Context, Parameter, str], list[CompletionItem] | list[str]] | None=None, deprecated: bool | str=False",
+      "conditions": [
+        "nargs is None",
+        "__debug__",
+        "self.type.is_composite",
+        "self.type.is_composite and nargs != self.type.arity",
+        "required and deprecated"
+      ],
+      "exceptions": [
+        "ValueError(f\"'nargs' must be {self.type.arity} (or None) for type {self.type!r}, but it was {nargs}.\")",
+        "ValueError(f\"The {self.param_type_name} '{self.human_readable_name}' is deprecated and still required. A deprecated {self.param_type_name} cannot be required.\")"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 7
+    },
+    {
+      "symbol": "Parameter.consume_value",
+      "file": "src/click/core.py",
+      "line": 2481,
+      "parameters": "self, ctx: Context, opts: cabc.Mapping[str, t.Any]",
+      "conditions": [
+        "value is UNSET",
+        "value is UNSET",
+        "value is UNSET",
+        "envvar_value is not None",
+        "default_map_value is not None or ctx._default_map_has(self.name)",
+        "default_value is not UNSET",
+        "isinstance(value, str) and self.nargs != 1"
+      ],
+      "exceptions": [],
+      "documentation": "Returns the parameter value produced by the parser.\n\nIf the parser did not produce a value from user input, the value is either\nsourced from the environment variable, the default map, or the parameter's\ndefault value. In that order of precedence.\n\nIf no value is found, an internal sentinel value is returned.\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 7
+    },
+    {
+      "symbol": "Parameter.process_value",
+      "file": "src/click/core.py",
+      "line": 2603,
+      "parameters": "self, ctx: Context, value: t.Any",
+      "conditions": [
+        "value is UNSET",
+        "self.required and self.value_is_missing(value)",
+        "self.callback is not None",
+        "self.multiple or self.nargs == -1",
+        "value is UNSET",
+        "not unset_keys"
+      ],
+      "exceptions": [
+        "MissingParameter(ctx=ctx, param=self)"
+      ],
+      "documentation": "Process the value of this parameter:\n\n1. Type cast the value using :meth:`type_cast_value`.\n2. Check if the value is missing (see: :meth:`value_is_missing`), and raise\n   :exc:`MissingParameter` if it is required.\n3. If a :attr:`callback` is set, call it to have the value replaced by the\n   result of the callback. If the value was not set, the callback receive\n   ``None``. This keep the legacy behavior as it was before the introduction of\n   the :attr:`UNSET` sentinel.\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 7
+    },
+    {
+      "symbol": "Editor.edit",
+      "file": "src/click/_termui_impl.py",
+      "line": 751,
+      "parameters": "self, text: str | bytes | bytearray | None",
+      "conditions": [
+        "text is None",
+        "isinstance(text, (bytes, bytearray))",
+        "self.require_save and os.path.getmtime(name) == timestamp",
+        "isinstance(text, (bytes, bytearray))",
+        "text and (not text.endswith('\\n'))",
+        "WIN"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 6
+    },
+    {
+      "symbol": "ProgressBar.format_progress_line",
+      "file": "src/click/_termui_impl.py",
+      "line": 223,
+      "parameters": "self",
+      "conditions": [
+        "self.length is not None and show_percent is None",
+        "self.show_pos",
+        "show_percent",
+        "self.show_eta and self.eta_known and (not self.finished)",
+        "self.item_show_func is not None",
+        "item_info is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 6
+    },
+    {
+      "symbol": "Argument.__init__",
+      "file": "src/click/core.py",
+      "line": 3678,
+      "parameters": "self, param_decls: cabc.Sequence[str], required: bool | None=None, help: str | None=None, **attrs: t.Any",
+      "conditions": [
+        "required is None",
+        "'multiple' in attrs",
+        "help",
+        "deprecated",
+        "attrs.get('default', UNSET) is UNSET"
+      ],
+      "exceptions": [
+        "TypeError(\"__init__() got an unexpected keyword argument 'multiple'.\")"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 6
+    },
+    {
+      "symbol": "Option.value_from_envvar",
+      "file": "src/click/core.py",
+      "line": 3541,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "rv is None",
+        "self.is_flag and (not self.is_bool_flag)",
+        "value_depth > 0",
+        "rv == self.flag_value",
+        "parsed is None",
+        "self.multiple and self.nargs != 1"
+      ],
+      "exceptions": [],
+      "documentation": "For :class:`Option`, this method processes the raw environment variable\nstring the same way as :func:`Parameter.value_from_envvar` does.\n\nBut in the case of non-boolean flags, the value is analyzed to determine if the\nflag is activated or not, and returns a boolean of its activation, or the\n:attr:`flag_value` if the latter is set.\n\nThis method also takes care of repeated options (i.e. options with\n:attr:`multiple` set to ``True``).\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 6
+    },
+    {
+      "symbol": "wrap_text",
+      "file": "src/click/formatting.py",
+      "line": 31,
+      "parameters": "text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False",
+      "conditions": [
+        "not preserve_paragraphs",
+        "not buf",
+        "buf[0].strip() == '\\x08'",
+        "not line",
+        "indent is None",
+        "raw"
+      ],
+      "exceptions": [],
+      "documentation": "A helper function that intelligently wraps text.  By default, it\nassumes that it operates on a single paragraph of text but if the\n`preserve_paragraphs` parameter is provided it will intelligently\nhandle paragraphs (defined by two empty lines).\n\nIf paragraphs are handled, a paragraph can be prefixed with an empty\nline containing the ``\\b`` character (``\\x08``) to indicate that\nno rewrapping should happen in that block.\n\n:param text: the text that should be rewrapped.\n:param width: the maximum width for the text.\n:param initial_indent: the initial indent that should be placed on the\n                       first line as a string.\n:param subsequent_indent: the indent string that should be placed on\n                          each consecutive line.\n:param preserve_paragraphs: if this flag is set then the wrapping will\n                            intelligently handle paragraphs.\n\n.. versionchanged:: 8.4.0\n    Width is measured in visible characters. ANSI escape sequences in\n    ``text``, ``initial_indent``, or ``subsequent_indent`` no longer\n    count toward the width budget, so styled input wraps based on what\n    the user sees instead of raw byte length.",
+      "status": "candidate_only",
+      "score": 6
+    },
+    {
+      "symbol": "confirm",
+      "file": "src/click/termui.py",
+      "line": 289,
+      "parameters": "text: str, default: bool | None=False, abort: bool=False, prompt_suffix: str=': ', show_default: bool=True, err: bool=False",
+      "conditions": [
+        "abort and (not rv)",
+        "value in ('y', 'yes')",
+        "value in ('n', 'no')",
+        "default is not None and value == ''"
+      ],
+      "exceptions": [
+        "Abort()",
+        "Abort()"
+      ],
+      "documentation": "Prompts for confirmation (yes/no question).\n\nIf the user aborts the input by sending a interrupt signal this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the question to ask.\n:param default: The default value to use when no input is given. If\n    ``None``, repeat until input is given.\n:param abort: if this is set to `True` a negative answer aborts the\n              exception by raising :exc:`Abort`.\n:param prompt_suffix: a suffix that should be added to the prompt.\n:param show_default: shows or hides the default value in the prompt.\n:param err: if set to true the file defaults to ``stderr`` instead of\n            ``stdout``, the same as with echo.\n\n.. versionchanged:: 8.3.1\n    A space is no longer appended to the prompt.\n\n.. versionchanged:: 8.0\n    Repeat until input is given if ``default`` is ``None``.\n\n.. versionadded:: 4.0\n    Added the ``err`` parameter.",
+      "status": "candidate_only",
+      "score": 6
+    },
+    {
+      "symbol": "Argument.make_metavar",
+      "file": "src/click/core.py",
+      "line": 3722,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "self.metavar is not None",
+        "not var",
+        "self.deprecated",
+        "not self.required and (not already_bracketed)",
+        "self.nargs != 1"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 5
+    },
+    {
+      "symbol": "Context.invoke",
+      "file": "src/click/core.py",
+      "line": 857,
+      "parameters": "self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any",
+      "conditions": [
+        "isinstance(callback, Command)",
+        "other_cmd.callback is None",
+        "param.name not in kwargs and param.expose_value",
+        "default_value is UNSET"
+      ],
+      "exceptions": [
+        "TypeError('The given command does not have a callback that can be invoked.')"
+      ],
+      "documentation": "Invokes a command callback in exactly the way it expects.  There\nare two ways to invoke this method:\n\n1.  the first argument can be a callback and all other arguments and\n    keyword arguments are forwarded directly to the function.\n2.  the first argument is a click command object.  In that case all\n    arguments are forwarded as well but proper click parameters\n    (options and click arguments) must be keyword arguments and Click\n    will fill in defaults.\n\n.. versionchanged:: 8.0\n    All ``kwargs`` are tracked in :attr:`params` so they will be\n    passed if :meth:`forward` is called at multiple levels.\n\n.. versionchanged:: 3.2\n    A new context is created, and missing arguments use default values.",
+      "status": "candidate_only",
+      "score": 5
+    },
+    {
+      "symbol": "Parameter.handle_parse_result",
+      "file": "src/click/core.py",
+      "line": 2730,
+      "parameters": "self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]",
+      "conditions": [
+        "is_winner",
+        "self.deprecated and value is not UNSET and (source < ParameterSource.DEFAULT_MAP)",
+        "self.expose_value",
+        "existing_source is not None",
+        "not ctx.resilient_parsing"
+      ],
+      "exceptions": [],
+      "documentation": "Process the value produced by the parser from user input.\n\nAlways process the value through the Parameter's :attr:`type`, wherever it\ncomes from.\n\nIf the parameter is deprecated, this method warn the user about it. But only if\nthe value has been explicitly set by the user (and as such, is not coming from\na default).\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 5
+    },
+    {
+      "symbol": "HelpFormatter.write_dl",
+      "file": "src/click/formatting.py",
+      "line": 229,
+      "parameters": "self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2",
+      "conditions": [
+        "len(widths) != 2",
+        "not second",
+        "term_len(first) <= first_col - col_spacing",
+        "lines"
+      ],
+      "exceptions": [
+        "TypeError('Expected two columns for definition list')"
+      ],
+      "documentation": "Writes a definition list into the buffer.  This is how options\nand commands are usually formatted.\n\n:param rows: a list of two item tuples for the terms and values.\n:param col_max: the maximum width of the first column.\n:param col_spacing: the number of spaces between the first and\n                    second column.",
+      "status": "candidate_only",
+      "score": 5
+    },
+    {
+      "symbol": "make_input_stream",
+      "file": "src/click/testing.py",
+      "line": 211,
+      "parameters": "input: str | bytes | t.IO[t.Any] | None, charset: str",
+      "conditions": [
+        "hasattr(input, 'read')",
+        "input is None",
+        "rv is not None",
+        "isinstance(input, str)"
+      ],
+      "exceptions": [
+        "TypeError('Could not find binary reader for input stream.')"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 5
+    },
+    {
+      "symbol": "File.convert",
+      "file": "src/click/types.py",
+      "line": 973,
+      "parameters": "self, value: str | os.PathLike[str] | t.IO[t.Any], param: Parameter | None, ctx: Context | None",
+      "conditions": [
+        "_is_file_like(value)",
+        "lazy",
+        "ctx is not None",
+        "ctx is not None",
+        "should_close"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 5
+    },
+    {
+      "symbol": "Editor.edit_files",
+      "file": "src/click/_termui_impl.py",
+      "line": 713,
+      "parameters": "self, filenames: cabc.Iterable[str | os.PathLike[str]]",
+      "conditions": [
+        "self.env",
+        "exit_code != 0"
+      ],
+      "exceptions": [
+        "ClickException(_('{editor}: Editing failed').format(editor=editor))",
+        "ClickException(_('{editor}: Editing failed: {e}').format(editor=editor, e=e))"
+      ],
+      "documentation": "Open files in the user's editor.",
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Editor.get_editor",
+      "file": "src/click/_termui_impl.py",
+      "line": 696,
+      "parameters": "self",
+      "conditions": [
+        "self.editor is not None",
+        "WIN",
+        "rv",
+        "which(editor) is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "ProgressBar.generator",
+      "file": "src/click/_termui_impl.py",
+      "line": 349,
+      "parameters": "self",
+      "conditions": [
+        "not self.entered",
+        "not self._is_atty",
+        "self._completed_intervals == 0"
+      ],
+      "exceptions": [
+        "RuntimeError('You need to use progress bars in a with block.')"
+      ],
+      "documentation": "Return a generator which yields the items added to the bar\nduring construction, and updates the progress bar *after* the\nyielded block returns.",
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Command.get_params",
+      "file": "src/click/core.py",
+      "line": 1102,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "help_option is not None",
+        "__debug__",
+        "help_option in sharers",
+        "any((isinstance(param, Argument) for param in sharers))"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Command.parse_args",
+      "file": "src/click/core.py",
+      "line": 1365,
+      "parameters": "self, ctx: Context, args: list[str]",
+      "conditions": [
+        "not args and self.no_args_is_help and (not ctx.resilient_parsing)",
+        "args and (not ctx.allow_extra_args) and (not ctx.resilient_parsing)",
+        "value is UNSET"
+      ],
+      "exceptions": [
+        "NoArgsIsHelpError(ctx)"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Group.format_commands",
+      "file": "src/click/core.py",
+      "line": 1956,
+      "parameters": "self, ctx: Context, formatter: HelpFormatter",
+      "conditions": [
+        "len(commands)",
+        "cmd is None",
+        "cmd.hidden",
+        "rows"
+      ],
+      "exceptions": [],
+      "documentation": "Extra format methods for multi methods that adds all the commands\nafter the options.",
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Group.group",
+      "file": "src/click/core.py",
+      "line": 1848,
+      "parameters": "self, *args: t.Any, **kwargs: t.Any",
+      "conditions": [
+        "args and callable(args[0])",
+        "self.group_class is not None and kwargs.get('cls') is None",
+        "func is not None",
+        "self.group_class is type"
+      ],
+      "exceptions": [],
+      "documentation": "A shortcut decorator for declaring and attaching a group to\nthe group. This takes the same arguments as :func:`group` and\nimmediately registers the created group with this group by\ncalling :meth:`add_command`.\n\nTo customize the group class used, set the :attr:`group_class`\nattribute.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses.\n\n.. versionchanged:: 8.0\n    Added the :attr:`group_class` attribute.",
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Group.invoke",
+      "file": "src/click/core.py",
+      "line": 1998,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "not ctx._protected_args",
+        "not self.chain",
+        "self._result_callback is not None",
+        "self.invoke_without_command"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Group.parse_args",
+      "file": "src/click/core.py",
+      "line": 1984,
+      "parameters": "self, ctx: Context, args: list[str]",
+      "conditions": [
+        "not args and self.no_args_is_help and (not ctx.resilient_parsing)",
+        "self.chain",
+        "rest"
+      ],
+      "exceptions": [
+        "NoArgsIsHelpError(ctx)"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Group.resolve_command",
+      "file": "src/click/core.py",
+      "line": 2066,
+      "parameters": "self, ctx: Context, args: list[str]",
+      "conditions": [
+        "cmd is None and ctx.token_normalize_func is not None",
+        "cmd is None and (not ctx.resilient_parsing)",
+        "_split_opt(cmd_name)[0]"
+      ],
+      "exceptions": [
+        "NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Option.add_to_parser",
+      "file": "src/click/core.py",
+      "line": 3296,
+      "parameters": "self, parser: _OptionParser, ctx: Context",
+      "conditions": [
+        "self.multiple",
+        "self.is_flag",
+        "self.count",
+        "self.is_bool_flag and self.secondary_opts"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Option.consume_value",
+      "file": "src/click/core.py",
+      "line": 3589,
+      "parameters": "self, ctx: Context, opts: cabc.Mapping[str, Parameter]",
+      "conditions": [
+        "value is FLAG_NEEDS_VALUE",
+        "self.prompt is not None and (not ctx.resilient_parsing)",
+        "self.multiple and value is not UNSET and isinstance(value, cabc.Iterable) and (source < ParameterSource.DEFAULT_MAP) and any((v is FLAG_NEEDS_VALUE for v in value))",
+        "(value is UNSET or source >= ParameterSource.DEFAULT_MAP) and self.prompt is not None and (self.required or self.prompt_required) and (not ctx.resilient_parsing)"
+      ],
+      "exceptions": [],
+      "documentation": "For :class:`Option`, the value can be collected from an interactive prompt\nif the option is a flag that needs a value (and the :attr:`prompt` property is\nset).\n\nAdditionally, this method handles flag option that are activated without a\nvalue, in which case the :attr:`flag_value` is returned.\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "Parameter.resolve_envvar_value",
+      "file": "src/click/core.py",
+      "line": 2669,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "not self.envvar",
+        "isinstance(self.envvar, str)",
+        "rv",
+        "rv"
+      ],
+      "exceptions": [],
+      "documentation": "Returns the value found in the environment variable(s) attached to this\nparameter.\n\nEnvironment variables values are `always returned as strings\n<https://docs.python.org/3/library/os.html#os.environ>`_.\n\nThis method returns ``None`` if:\n\n- the :attr:`envvar` property is not set on the :class:`Parameter`,\n- the environment variable is not found in the environment,\n- the variable is found in the environment but its value is empty (i.e. the\n  environment variable is present but has an empty string).\n\nIf :attr:`envvar` is setup with multiple environment variables,\nthen only the first non-empty value is returned.\n\n.. caution::\n\n    The raw value extracted from the environment is not normalized and is\n    returned as-is. Any normalization or reconciliation is performed later by\n    the :class:`Parameter`'s :attr:`type`.\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "pause",
+      "file": "src/click/termui.py",
+      "line": 983,
+      "parameters": "info: str | None=None, err: bool=False",
+      "conditions": [
+        "not isatty(sys.stdin) or not isatty(sys.stdout)",
+        "info is None",
+        "info",
+        "info"
+      ],
+      "exceptions": [],
+      "documentation": "This command stops execution and waits for the user to press any\nkey to continue.  This is similar to the Windows batch \"pause\"\ncommand.  If the program is not run through a terminal, this command\nwill instead do nothing.\n\n.. versionadded:: 2.0\n\n.. versionadded:: 4.0\n   Added the `err` parameter.\n\n:param info: The message to print before pausing. Defaults to\n    ``\"Press any key to continue...\"``.\n:param err: if set to message goes to ``stderr`` instead of\n            ``stdout``, the same as with echo.",
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "CliRunner.__init__",
+      "file": "src/click/testing.py",
+      "line": 360,
+      "parameters": "self, charset: str='utf-8', env: cabc.Mapping[str, str | None] | None=None, echo_stdin: bool=False, catch_exceptions: bool=True, capture: CaptureMode='sys'",
+      "conditions": [
+        "capture not in {'sys', 'fd'}",
+        "capture == 'fd' and sys.platform == 'win32'"
+      ],
+      "exceptions": [
+        "ValueError(f\"capture={capture!r} is not valid. Choose from 'sys' or 'fd'.\")",
+        "ValueError(f\"capture={capture!r} is not supported on Windows. Use 'sys'.\")"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "get_app_dir",
+      "file": "src/click/utils.py",
+      "line": 484,
+      "parameters": "app_name: str, roaming: bool=True, force_posix: bool=False",
+      "conditions": [
+        "WIN",
+        "force_posix",
+        "sys.platform == 'darwin'",
+        "folder is None"
+      ],
+      "exceptions": [],
+      "documentation": "Returns the config folder for the application.  The default behavior\nis to return whatever is most appropriate for the operating system.\n\nTo give you an idea, for an app called ``\"Foo Bar\"``, something like\nthe following folders could be returned:\n\nMac OS X:\n  ``~/Library/Application Support/Foo Bar``\nMac OS X (POSIX):\n  ``~/.foo-bar``\nUnix:\n  ``~/.config/foo-bar``\nUnix (POSIX):\n  ``~/.foo-bar``\nWindows (roaming):\n  ``C:\\Users\\<user>\\AppData\\Roaming\\Foo Bar``\nWindows (not roaming):\n  ``C:\\Users\\<user>\\AppData\\Local\\Foo Bar``\n\n.. versionadded:: 2.0\n\n:param app_name: the application name.  This should be properly capitalized\n                 and can contain whitespace.\n:param roaming: controls if the folder should be roaming or not on Windows.\n                Has no effect otherwise.\n:param force_posix: if this is set to `True` then on any POSIX system the\n                    folder will be stored in the home folder with a leading\n                    dot instead of the XDG config home or darwin's\n                    application support folder.",
+      "status": "candidate_only",
+      "score": 4
+    },
+    {
+      "symbol": "should_strip_ansi",
+      "file": "src/click/_compat.py",
+      "line": 502,
+      "parameters": "stream: t.IO[t.Any] | None=None, color: bool | None=None",
+      "conditions": [
+        "color is None",
+        "stream is None",
+        "hasattr(stream, 'color')"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "ProgressBar.format_bar",
+      "file": "src/click/_termui_impl.py",
+      "line": 204,
+      "parameters": "self",
+      "conditions": [
+        "self.length is not None",
+        "self.finished",
+        "self.time_per_iteration != 0"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "ProgressBar.make_step",
+      "file": "src/click/_termui_impl.py",
+      "line": 296,
+      "parameters": "self, n_steps: int",
+      "conditions": [
+        "self.length is not None and self.pos >= self.length",
+        "time.time() - self.last_eta < 1.0",
+        "self.pos"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Command.format_help_text",
+      "file": "src/click/core.py",
+      "line": 1277,
+      "parameters": "self, ctx: Context, formatter: HelpFormatter",
+      "conditions": [
+        "self.help is not None",
+        "self.deprecated",
+        "text"
+      ],
+      "exceptions": [],
+      "documentation": "Writes the help text to the formatter if it exists.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Command.get_short_help_str",
+      "file": "src/click/core.py",
+      "line": 1242,
+      "parameters": "self, limit: int=45",
+      "conditions": [
+        "self.short_help",
+        "self.deprecated",
+        "self.help"
+      ],
+      "exceptions": [],
+      "documentation": "Gets short help for the command or makes it by shortening the\nlong help string.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Command.shell_complete",
+      "file": "src/click/core.py",
+      "line": 1417,
+      "parameters": "self, ctx: Context, incomplete: str",
+      "conditions": [
+        "incomplete and (not incomplete[0].isalnum())",
+        "isinstance(ctx.command, Group) and ctx.command.chain",
+        "not isinstance(param, Option) or param.hidden or (not param.multiple and ctx.get_parameter_source(param.name) is ParameterSource.COMMANDLINE)"
+      ],
+      "exceptions": [],
+      "documentation": "Return a list of completions for the incomplete value. Looks\nat the names of options and chained multi-commands.\n\nAny command could be part of a chained multi-command, so sibling\ncommands are valid at any point during command completion.\n\n:param ctx: Invocation context for this command.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "CommandCollection.get_command",
+      "file": "src/click/core.py",
+      "line": 2151,
+      "parameters": "self, ctx: Context, cmd_name: str",
+      "conditions": [
+        "rv is not None",
+        "rv is not None",
+        "self.chain"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Context.command_path",
+      "file": "src/click/core.py",
+      "line": 715,
+      "parameters": "self",
+      "conditions": [
+        "self.info_name is not None",
+        "self.parent is not None",
+        "isinstance(self.parent.command, Command)"
+      ],
+      "exceptions": [],
+      "documentation": "The computed command path.  This is used for the ``usage``\ninformation on the help page.  It's automatically created by\ncombining the info names of the chain of contexts to the root.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Context.forward",
+      "file": "src/click/core.py",
+      "line": 912,
+      "parameters": "self, cmd: Command, /, *args: t.Any, **kwargs: t.Any",
+      "conditions": [
+        "not isinstance(cmd, Command)",
+        "param not in kwargs"
+      ],
+      "exceptions": [
+        "TypeError('Callback is not a command.')"
+      ],
+      "documentation": "Similar to :meth:`invoke` but fills in default keyword\narguments from the current context if the other command expects\nit.  This cannot invoke callbacks directly, only other commands.\n\n.. versionchanged:: 8.0\n    All ``kwargs`` are tracked in :attr:`params` so they will be\n    passed if ``forward`` is called at multiple levels.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Group.command",
+      "file": "src/click/core.py",
+      "line": 1799,
+      "parameters": "self, *args: t.Any, **kwargs: t.Any",
+      "conditions": [
+        "args and callable(args[0])",
+        "self.command_class and kwargs.get('cls') is None",
+        "func is not None"
+      ],
+      "exceptions": [],
+      "documentation": "A shortcut decorator for declaring and attaching a command to\nthe group. This takes the same arguments as :func:`command` and\nimmediately registers the created command with this group by\ncalling :meth:`add_command`.\n\nTo customize the command class used, set the\n:attr:`command_class` attribute.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses.\n\n.. versionchanged:: 8.0\n    Added the :attr:`command_class` attribute.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Option.prompt_for_value",
+      "file": "src/click/core.py",
+      "line": 3467,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "self.is_bool_flag",
+        "self.show_default is not None",
+        "default in (UNSET, None)"
+      ],
+      "exceptions": [],
+      "documentation": "This is an alternative flow that can be activated in the full\nvalue processing if a value does not exist.  It will prompt the\nuser until a valid value exists and then returns the processed\nvalue as result.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Option.resolve_envvar_value",
+      "file": "src/click/core.py",
+      "line": 3517,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "rv is not None",
+        "self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name",
+        "rv"
+      ],
+      "exceptions": [],
+      "documentation": ":class:`Option` resolves its environment variable the same way as\n:func:`Parameter.resolve_envvar_value`, but it also supports\n:attr:`Context.auto_envvar_prefix`. If we could not find an environment from\nthe :attr:`envvar` property, we fallback on :attr:`Context.auto_envvar_prefix`\nto build dynamiccaly the environment variable name using the\n:python:`{ctx.auto_envvar_prefix}_{self.name.upper()}` template.\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Parameter.make_metavar",
+      "file": "src/click/core.py",
+      "line": 2421,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "self.metavar is not None",
+        "metavar is None",
+        "self.nargs != 1"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "augment_usage_errors",
+      "file": "src/click/core.py",
+      "line": 124,
+      "parameters": "ctx: Context, param: Parameter | None=None",
+      "conditions": [
+        "e.ctx is None",
+        "param is not None and e.param is None",
+        "e.ctx is None"
+      ],
+      "exceptions": [],
+      "documentation": "Context manager that attaches extra information to exceptions.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "make_pass_decorator",
+      "file": "src/click/decorators.py",
+      "line": 51,
+      "parameters": "object_type: type[T], ensure: bool=False",
+      "conditions": [
+        "ensure",
+        "obj is None"
+      ],
+      "exceptions": [
+        "RuntimeError(f'Managed to invoke callback without a context object of type {object_type.__name__!r} existing.')"
+      ],
+      "documentation": "Given an object type this creates a decorator that will work\nsimilar to :func:`pass_obj` but instead of passing the object of the\ncurrent context, it will find the innermost context of type\n:func:`object_type`.\n\nThis generates a decorator that works roughly like this::\n\n    from functools import update_wrapper\n\n    def decorator(f):\n        @pass_context\n        def new_func(ctx, *args, **kwargs):\n            obj = ctx.find_object(object_type)\n            return ctx.invoke(f, obj, *args, **kwargs)\n        return update_wrapper(new_func, f)\n    return decorator\n\n:param object_type: the type of the object to pass.\n:param ensure: if set to `True`, a new object will be created and\n               remembered on the context if it's not there yet.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "UsageError.show",
+      "file": "src/click/exceptions.py",
+      "line": 87,
+      "parameters": "self, file: t.IO[t.Any] | None=None",
+      "conditions": [
+        "file is None",
+        "self.ctx is not None and self.ctx.command.get_help_option(self.ctx) is not None",
+        "self.ctx is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "HelpFormatter.__init__",
+      "file": "src/click/formatting.py",
+      "line": 127,
+      "parameters": "self, indent_increment: int=2, width: int | None=None, max_width: int | None=None",
+      "conditions": [
+        "max_width is None",
+        "width is None",
+        "width is None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "HelpFormatter.write_usage",
+      "file": "src/click/formatting.py",
+      "line": 158,
+      "parameters": "self, prog: str, args: str='', prefix: str | None=None",
+      "conditions": [
+        "prefix is None",
+        "not args",
+        "text_width >= term_len(usage_prefix) + 20"
+      ],
+      "exceptions": [],
+      "documentation": "Writes a usage line into the buffer.\n\n:param prog: the program name.\n:param args: whitespace separated list of arguments.\n:param prefix: The prefix for the first line. Defaults to\n    ``\"Usage: \"``.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "shell_complete",
+      "file": "src/click/shell_completion.py",
+      "line": 19,
+      "parameters": "cli: Command, ctx_args: cabc.MutableMapping[str, t.Any], prog_name: str, complete_var: str, instruction: str",
+      "conditions": [
+        "comp_cls is None",
+        "instruction == 'source'",
+        "instruction == 'complete'"
+      ],
+      "exceptions": [],
+      "documentation": "Perform shell completion for the given CLI program.\n\n:param cli: Command being called.\n:param ctx_args: Extra arguments to pass to\n    ``cli.make_context``.\n:param prog_name: Name of the executable in the shell.\n:param complete_var: Name of the environment variable that holds\n    the completion instruction.\n:param instruction: Value of ``complete_var`` with the completion\n    instruction and shell, in the form ``instruction_shell``.\n:return: Status code to exit with.",
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "File.resolve_lazy_flag",
+      "file": "src/click/types.py",
+      "line": 964,
+      "parameters": "self, value: str | os.PathLike[str]",
+      "conditions": [
+        "self.lazy is not None",
+        "os.fspath(value) == '-'",
+        "'w' in self.mode"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "Path.coerce_path_result",
+      "file": "src/click/types.py",
+      "line": 1133,
+      "parameters": "self, value: str | os.PathLike[str]",
+      "conditions": [
+        "self.type is not None and (not isinstance(value, self.type))",
+        "self.type is str",
+        "self.type is bytes"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 3
+    },
+    {
+      "symbol": "get_binary_stderr",
+      "file": "src/click/_compat.py",
+      "line": 333,
+      "parameters": "",
+      "conditions": [
+        "writer is None"
+      ],
+      "exceptions": [
+        "RuntimeError('Was not able to determine binary stream for sys.stderr.')"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "get_binary_stdin",
+      "file": "src/click/_compat.py",
+      "line": 319,
+      "parameters": "",
+      "conditions": [
+        "reader is None"
+      ],
+      "exceptions": [
+        "RuntimeError('Was not able to determine binary stream for sys.stdin.')"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "get_binary_stdout",
+      "file": "src/click/_compat.py",
+      "line": 326,
+      "parameters": "",
+      "conditions": [
+        "writer is None"
+      ],
+      "exceptions": [
+        "RuntimeError('Was not able to determine binary stream for sys.stdout.')"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "ProgressBar.format_eta",
+      "file": "src/click/_termui_impl.py",
+      "line": 174,
+      "parameters": "self",
+      "conditions": [
+        "self.eta_known",
+        "t > 0"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "ProgressBar.render_finish",
+      "file": "src/click/_termui_impl.py",
+      "line": 142,
+      "parameters": "self",
+      "conditions": [
+        "self._completed_intervals",
+        "self.hidden or not self._is_atty"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "ProgressBar.update",
+      "file": "src/click/_termui_impl.py",
+      "line": 318,
+      "parameters": "self, n_steps: int, current_item: V | None=None",
+      "conditions": [
+        "current_item is not None",
+        "self._completed_intervals >= self.update_min_steps"
+      ],
+      "exceptions": [],
+      "documentation": "Update the progress bar by advancing a specified number of\nsteps, and optionally set the ``current_item`` for this new\nposition.\n\n:param n_steps: Number of steps to advance.\n:param current_item: Optional item to set as ``current_item``\n    for the updated position.\n\n.. versionchanged:: 8.0\n    Added the ``current_item`` optional parameter.\n\n.. versionchanged:: 8.0\n    Only render when the number of steps meets the\n    ``update_min_steps`` threshold.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Command.format_arguments",
+      "file": "src/click/core.py",
+      "line": 1307,
+      "parameters": "self, ctx: Context, formatter: HelpFormatter",
+      "conditions": [
+        "args",
+        "rv is not None and isinstance(param, Argument)"
+      ],
+      "exceptions": [],
+      "documentation": "Writes the arguments that have a help record into the formatter.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Command.format_options",
+      "file": "src/click/core.py",
+      "line": 1295,
+      "parameters": "self, ctx: Context, formatter: HelpFormatter",
+      "conditions": [
+        "opts",
+        "rv is not None and (not isinstance(param, Argument))"
+      ],
+      "exceptions": [],
+      "documentation": "Writes all the options into the formatter if they exist.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Command.get_help_option",
+      "file": "src/click/core.py",
+      "line": 1192,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "not help_option_names or not self.add_help_option",
+        "self._help_option is None"
+      ],
+      "exceptions": [],
+      "documentation": "Returns the help option object.\n\nSkipped if :attr:`add_help_option` is ``False``.\n\n.. versionchanged:: 8.5.0\n    The help option stores its value under the reserved name\n    ``_click_default_help``, so a parameter named ``help`` no\n    longer breaks parsing.\n\n.. versionchanged:: 8.1.8\n    The help option is now cached to avoid creating it multiple times.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Command.invoke",
+      "file": "src/click/core.py",
+      "line": 1401,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "self.deprecated",
+        "self.callback is not None"
+      ],
+      "exceptions": [],
+      "documentation": "Given a context, this invokes the attached callback (if it exists)\nin the right way.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Context.lookup_default",
+      "file": "src/click/core.py",
+      "line": 785,
+      "parameters": "self, name: str, call: bool=True",
+      "conditions": [
+        "not self._default_map_has(name)",
+        "call and callable(value)"
+      ],
+      "exceptions": [],
+      "documentation": "Get the default for a parameter from :attr:`default_map`.\n\n:param name: Name of the parameter.\n:param call: If the default is a callable, call it. Disable to\n    return the callable instead.\n\n.. versionchanged:: 8.0\n    Added the ``call`` parameter.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Context.scope",
+      "file": "src/click/core.py",
+      "line": 569,
+      "parameters": "self, cleanup: bool=True",
+      "conditions": [
+        "not cleanup",
+        "not cleanup"
+      ],
+      "exceptions": [],
+      "documentation": "This helper method can be used with the context object to promote\nit to the current thread local (see :func:`get_current_context`).\nThe default behavior of this is to invoke the cleanup functions which\ncan be disabled by setting `cleanup` to `False`.  The cleanup\nfunctions are typically used for things such as closing file handles.\n\nIf the cleanup is intended the context object can also be directly\nused as a context manager.\n\nExample usage::\n\n    with ctx.scope():\n        assert get_current_context() is ctx\n\nThis is equivalent::\n\n    with ctx:\n        assert get_current_context() is ctx\n\n.. versionadded:: 5.0\n\n:param cleanup: controls if the cleanup functions should be run or\n                not.  The default is to run these functions.  In\n                some situations the context only wants to be\n                temporarily pushed in which case this can be disabled.\n                Nested pushes automatically defer the cleanup.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Group.add_command",
+      "file": "src/click/core.py",
+      "line": 1781,
+      "parameters": "self, cmd: Command, name: str | None=None",
+      "conditions": [
+        "name is None"
+      ],
+      "exceptions": [
+        "TypeError('Command has no name.')"
+      ],
+      "documentation": "Registers another :class:`Command` with this group.  If the name\nis not provided, the name of the command is used.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Option.process_value",
+      "file": "src/click/core.py",
+      "line": 3645,
+      "parameters": "self, ctx: Context, value: t.Any",
+      "conditions": [
+        "self.is_flag and (not self.required) and self.is_bool_flag and (value is UNSET)",
+        "self.callback is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Parameter.get_default",
+      "file": "src/click/core.py",
+      "line": 2445,
+      "parameters": "self, ctx: Context, call: bool=True",
+      "conditions": [
+        "value is None and (not ctx._default_map_has(self.name))",
+        "call and callable(value)"
+      ],
+      "exceptions": [],
+      "documentation": "Get the default for the parameter. Tries\n:meth:`Context.lookup_default` first, then the local default.\n\n:param ctx: Current context.\n:param call: If the default is a callable, call it. Disable to\n    return the callable instead.\n\n.. versionchanged:: 8.0.2\n    Type casting is no longer performed when getting a default.\n\n.. versionchanged:: 8.0.1\n    Type casting can fail in resilient parsing mode. Invalid\n    defaults will not prevent showing help text.\n\n.. versionchanged:: 8.0\n    Looks at ``ctx.default_map`` first.\n\n.. versionchanged:: 8.0\n    Added the ``call`` parameter.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Parameter.shell_complete",
+      "file": "src/click/core.py",
+      "line": 2834,
+      "parameters": "self, ctx: Context, incomplete: str",
+      "conditions": [
+        "self._custom_shell_complete is not None",
+        "results and isinstance(results[0], str)"
+      ],
+      "exceptions": [],
+      "documentation": "Return a list of completions for the incomplete value. If a\n``shell_complete`` function was given during init, it is used.\nOtherwise, the :attr:`type`\n:meth:`~click.types.ParamType[t.Any].shell_complete` function is used.\n\n:param ctx: Invocation context for this command.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Parameter.value_is_missing",
+      "file": "src/click/core.py",
+      "line": 2585,
+      "parameters": "self, value: t.Any",
+      "conditions": [
+        "value is UNSET",
+        "(self.nargs != 1 or self.multiple) and value == ()"
+      ],
+      "exceptions": [],
+      "documentation": "A value is considered missing if:\n\n- it is :attr:`UNSET`,\n- or if it is an empty sequence while the parameter is suppose to have\n  non-single value (i.e. :attr:`nargs` is not ``1`` or :attr:`multiple` is\n  set).\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "confirmation_option",
+      "file": "src/click/decorators.py",
+      "line": 380,
+      "parameters": "*param_decls: str, **kwargs: t.Any",
+      "conditions": [
+        "not param_decls",
+        "not value"
+      ],
+      "exceptions": [],
+      "documentation": "Add a ``--yes`` option which shows a prompt before continuing if\nnot passed. If the prompt is declined, the program will exit.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--yes\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "custom_version_option",
+      "file": "src/click/decorators.py",
+      "line": 561,
+      "parameters": "callback: t.Callable[[Context], str], *param_decls: str, **kwargs: t.Any",
+      "conditions": [
+        "not param_decls",
+        "not value or ctx.resilient_parsing"
+      ],
+      "exceptions": [],
+      "documentation": "Add a ``--version`` option whose output is produced by ``callback``.\n\nThis is the customizable companion to :func:`version_option`. Where\n:func:`version_option` is intentionally limited to a fixed message and\na small set of values, this option calls ``callback`` to build the\nwhole string to print. Use it when you need values that\n:func:`version_option` does not expose, such as a file path, the\nPython version, or git metadata.\n\n:param callback: Called with the current :class:`Context` when the\n    option is invoked. Its return value is printed, then the program\n    exits.\n:param param_decls: One or more option names. Defaults to the single\n    value ``--version``.\n:param kwargs: Extra arguments are passed to :func:`option`.\n\n.. versionadded:: 8.5.0",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "group",
+      "file": "src/click/decorators.py",
+      "line": 293,
+      "parameters": "name: str | _AnyCallable | None=None, cls: type[GrpType] | None=None, **attrs: t.Any",
+      "conditions": [
+        "cls is None",
+        "callable(name)"
+      ],
+      "exceptions": [],
+      "documentation": "Creates a new :class:`Group` with a function as callback.  This\nworks otherwise the same as :func:`command` just that the `cls`\nparameter is set to :class:`Group`.\n\n.. versionchanged:: 8.1\n    This decorator can be applied without parentheses.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "help_option",
+      "file": "src/click/decorators.py",
+      "line": 603,
+      "parameters": "*param_decls: str, **kwargs: t.Any",
+      "conditions": [
+        "not param_decls",
+        "value and (not ctx.resilient_parsing)"
+      ],
+      "exceptions": [],
+      "documentation": "Pre-configured ``--help`` option which immediately prints the help page\nand exits the program.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--help\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "BadParameter.format_message",
+      "file": "src/click/exceptions.py",
+      "line": 146,
+      "parameters": "self",
+      "conditions": [
+        "self.param_hint is not None",
+        "self.param is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "NoSuchCommand.__init__",
+      "file": "src/click/exceptions.py",
+      "line": 277,
+      "parameters": "self, command_name: str, message: str | None=None, possibilities: cabc.Iterable[str] | None=None, ctx: Context | None=None",
+      "conditions": [
+        "message is None",
+        "possibilities"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "NoSuchOption.__init__",
+      "file": "src/click/exceptions.py",
+      "line": 241,
+      "parameters": "self, option_name: str, message: str | None=None, possibilities: cabc.Iterable[str] | None=None, ctx: Context | None=None",
+      "conditions": [
+        "message is None",
+        "possibilities"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "get_current_context",
+      "file": "src/click/globals.py",
+      "line": 20,
+      "parameters": "silent: bool=False",
+      "conditions": [
+        "not silent"
+      ],
+      "exceptions": [
+        "RuntimeError('There is no active click context.')"
+      ],
+      "documentation": "Returns the current click context.  This can be used as a way to\naccess the current context object from anywhere.  This is a more implicit\nalternative to the :func:`pass_context` decorator.  This function is\nprimarily useful for helpers such as :func:`echo` which might be\ninterested in changing its behavior based on the current context.\n\nTo push the current context, :meth:`Context.scope` can be used.\n\n.. versionadded:: 5.0\n\n:param silent: if set to `True` the return value is `None` if no context\n               is available.  The default behavior is to raise a\n               :exc:`RuntimeError`.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "resolve_color_default",
+      "file": "src/click/globals.py",
+      "line": 54,
+      "parameters": "color: bool | None=None",
+      "conditions": [
+        "color is not None",
+        "ctx is not None"
+      ],
+      "exceptions": [],
+      "documentation": "Internal helper to get the default value of the color flag.  If a\nvalue is passed it's returned unchanged, otherwise it's looked up from\nthe current context.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "FishComplete.get_completion_args",
+      "file": "src/click/shell_completion.py",
+      "line": 490,
+      "parameters": "self",
+      "conditions": [
+        "incomplete",
+        "incomplete and args and (args[-1] == incomplete)"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "echo_via_pager",
+      "file": "src/click/termui.py",
+      "line": 367,
+      "parameters": "text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str, color: bool | None=None",
+      "conditions": [
+        "inspect.isgeneratorfunction(text_or_generator)",
+        "isinstance(text_or_generator, str)"
+      ],
+      "exceptions": [],
+      "documentation": "This function takes a text and shows it via an environment specific\npager on stdout.\n\n.. versionchanged:: 3.0\n   Added the `color` flag.\n\n:param text_or_generator: the text to page, or alternatively, a\n                          generator emitting the text to page.\n:param color: controls if the pager supports ANSI colors or not.  The\n              default is autodetection.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "edit",
+      "file": "src/click/termui.py",
+      "line": 848,
+      "parameters": "text: str | bytes | bytearray | None=None, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt', filename: str | os.PathLike[str] | cabc.Iterable[str | os.PathLike[str]] | None=None",
+      "conditions": [
+        "filename is None",
+        "isinstance(filename, (str, os.PathLike))"
+      ],
+      "exceptions": [],
+      "documentation": "Edits the given text in the defined editor.  If an editor is given\n(should be the full path to the executable but the regular operating\nsystem search path is used for finding the executable) it overrides\nthe detected editor.  Optionally, some environment variables can be\nused.  If the editor is closed without changes, `None` is returned.  In\ncase a file is edited directly the return value is always `None` and\n`require_save` and `extension` are ignored.\n\nIf the editor cannot be opened a :exc:`UsageError` is raised.\n\nNote for Windows: to simplify cross-platform usage, the newlines are\nautomatically converted from POSIX to Windows and vice versa.  As such,\nthe message here will have ``\\n`` as newline markers.\n\n:param text: the text to edit.\n:param editor: optionally the editor to use.  Defaults to automatic\n               detection.\n:param env: environment variables to forward to the editor.\n:param require_save: if this is true, then not saving in the editor\n                     will make the return value become `None`.\n:param extension: the extension to tell the editor about.  This defaults\n                  to `.txt` but changing this might change syntax\n                  highlighting.\n:param filename: if provided it will edit this file instead of the\n                 provided text contents.  It will not use a temporary\n                 file as an indirection in that case. It accepts a path\n                 or any iterable of paths. If the editor supports\n                 editing multiple files at once, a sequence of files may\n                 be passed as well. Invoke `click.file` once per file\n                 instead if multiple files cannot be managed at once or\n                 editing the files serially is desired.\n\n.. versionchanged:: 8.2.0\n    ``filename`` now accepts any ``Iterable[str]`` in addition to a ``str``\n    if the ``editor`` supports editing multiple files at once.\n\n.. versionchanged:: 8.5.0\n    ``filename`` accepts ``os.PathLike`` values in addition to strings.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Choice.get_metavar",
+      "file": "src/click/types.py",
+      "line": 415,
+      "parameters": "self, param: Parameter, ctx: Context",
+      "conditions": [
+        "param.param_type_name == 'option' and (not param.show_choices)",
+        "param.required and param.param_type_name == 'argument'"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Choice.normalize_choice",
+      "file": "src/click/types.py",
+      "line": 395,
+      "parameters": "self, choice: object, ctx: Context | None",
+      "conditions": [
+        "ctx is not None and ctx.token_normalize_func is not None",
+        "not self.case_sensitive"
+      ],
+      "exceptions": [],
+      "documentation": "Normalize a choice value, used to map a passed string to a choice.\nEach choice must have a unique normalized value.\n\nBy default uses :meth:`Context.token_normalize_func` and if not case\nsensitive, convert it to a casefolded value.\n\n.. versionadded:: 8.2.0",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "DateTime.convert",
+      "file": "src/click/types.py",
+      "line": 555,
+      "parameters": "self, value: t.Any, param: Parameter | None, ctx: Context | None",
+      "conditions": [
+        "isinstance(value, datetime)",
+        "converted is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "FloatRange.__init__",
+      "file": "src/click/types.py",
+      "line": 783,
+      "parameters": "self, min: float | None=None, max: float | None=None, min_open: bool=False, max_open: bool=False, clamp: bool=False",
+      "conditions": [
+        "(min_open or max_open) and clamp"
+      ],
+      "exceptions": [
+        "TypeError('Clamping is not supported for open bounds.')"
+      ],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "Path.__init__",
+      "file": "src/click/types.py",
+      "line": 1093,
+      "parameters": "self, exists: bool=False, file_okay: bool=True, dir_okay: bool=True, writable: bool=False, readable: bool=True, resolve_path: bool=False, allow_dash: bool=False, path_type: type | None=None, executable: bool=False",
+      "conditions": [
+        "self.file_okay and (not self.dir_okay)",
+        "self.dir_okay and (not self.file_okay)"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "StringParamType.convert",
+      "file": "src/click/types.py",
+      "line": 296,
+      "parameters": "self, value: t.Any, param: Parameter | None, ctx: Context | None",
+      "conditions": [
+        "isinstance(value, bytes)",
+        "fs_enc != enc"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "format_filename",
+      "file": "src/click/utils.py",
+      "line": 442,
+      "parameters": "filename: str | bytes | os.PathLike[str] | os.PathLike[bytes], shorten: bool=False",
+      "conditions": [
+        "shorten",
+        "isinstance(filename, bytes)"
+      ],
+      "exceptions": [],
+      "documentation": "Format a filename as a string for display. Ensures the filename can be\ndisplayed by replacing any invalid bytes or surrogate escapes in the name\nwith the replacement character ``\ufffd``.\n\nInvalid bytes or surrogate escapes will raise an error when written to a\nstream with ``errors=\"strict\"``. This will typically happen with ``stdout``\nwhen the locale is something like ``en_GB.UTF-8``.\n\nMany scenarios *are* safe to write surrogates though, due to PEP 538 and\nPEP 540, including:\n\n-   Writing to ``stderr``, which uses ``errors=\"backslashreplace\"``.\n-   The system has ``LANG=C.UTF-8``, ``C``, or ``POSIX``. Python opens\n    stdout and stderr with ``errors=\"surrogateescape\"``.\n-   None of ``LANG/LC_*`` are set. Python assumes ``LANG=C.UTF-8``.\n-   Python is started in UTF-8 mode  with  ``PYTHONUTF8=1`` or ``-X utf8``.\n    Python opens stdout and stderr with ``errors=\"surrogateescape\"``.\n\n:param filename: formats a filename for UI display.  This will also convert\n                 the filename into unicode without failing.\n:param shorten: this optionally shortens the filename to strip of the\n                path that leads up to it.",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "open_file",
+      "file": "src/click/utils.py",
+      "line": 393,
+      "parameters": "filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool=False, atomic: bool=False",
+      "conditions": [
+        "lazy",
+        "not should_close"
+      ],
+      "exceptions": [],
+      "documentation": "Open a file, with extra behavior to handle ``'-'`` to indicate\na standard stream, lazy open on write, and atomic write. Similar to\nthe behavior of the :class:`~click.File` param type.\n\nIf ``'-'`` is given to open ``stdout`` or ``stdin``, the stream is\nwrapped so that using it in a context manager will not close it.\nThis makes it possible to use the function without accidentally\nclosing a standard stream:\n\n.. code-block:: python\n\n    with open_file(filename) as f:\n        ...\n\n:param filename: The name or Path of the file to open, or ``'-'`` for\n    ``stdin``/``stdout``.\n:param mode: The mode in which to open the file.\n:param encoding: The encoding to decode or encode a file opened in\n    text mode.\n:param errors: The error handling mode.\n:param lazy: Wait to open the file until it is accessed. For read\n    mode, the file is temporarily opened to raise access errors\n    early, then closed until it is read again.\n:param atomic: Write to a temporary file and replace the given file\n    on close.\n\n.. versionadded:: 3.0",
+      "status": "candidate_only",
+      "score": 2
+    },
+    {
+      "symbol": "get_best_encoding",
+      "file": "src/click/_compat.py",
+      "line": 51,
+      "parameters": "stream: t.IO[t.Any]",
+      "conditions": [
+        "is_ascii_encoding(rv)"
+      ],
+      "exceptions": [],
+      "documentation": "Returns the default stream encoding if not found.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "get_text_stderr",
+      "file": "src/click/_compat.py",
+      "line": 354,
+      "parameters": "encoding: str | None=None, errors: str | None=None",
+      "conditions": [
+        "rv is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "get_text_stdin",
+      "file": "src/click/_compat.py",
+      "line": 340,
+      "parameters": "encoding: str | None=None, errors: str | None=None",
+      "conditions": [
+        "rv is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "get_text_stdout",
+      "file": "src/click/_compat.py",
+      "line": 347,
+      "parameters": "encoding: str | None=None, errors: str | None=None",
+      "conditions": [
+        "rv is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ProgressBar.eta",
+      "file": "src/click/_termui_impl.py",
+      "line": 169,
+      "parameters": "self",
+      "conditions": [
+        "self.length is not None and (not self.finished)"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ProgressBar.format_pos",
+      "file": "src/click/_termui_impl.py",
+      "line": 195,
+      "parameters": "self",
+      "conditions": [
+        "self.length is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ProgressBar.pct",
+      "file": "src/click/_termui_impl.py",
+      "line": 157,
+      "parameters": "self",
+      "conditions": [
+        "self.finished"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ProgressBar.time_per_iteration",
+      "file": "src/click/_termui_impl.py",
+      "line": 163,
+      "parameters": "self",
+      "conditions": [
+        "not self.avg"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "TextWrapper.indent_only",
+      "file": "src/click/_textwrap.py",
+      "line": 177,
+      "parameters": "self, text: str",
+      "conditions": [
+        "idx > 0"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ConsoleStream.write",
+      "file": "src/click/_winconsole.py",
+      "line": 204,
+      "parameters": "self, x: t.AnyStr",
+      "conditions": [
+        "isinstance(x, str)"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Argument.get_error_hint",
+      "file": "src/click/core.py",
+      "line": 3769,
+      "parameters": "self, ctx: Context | None",
+      "conditions": [
+        "ctx is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Argument.get_help_record",
+      "file": "src/click/core.py",
+      "line": 3763,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "self.help is None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Argument.human_readable_name",
+      "file": "src/click/core.py",
+      "line": 3717,
+      "parameters": "self",
+      "conditions": [
+        "self.metavar is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Command.__init__",
+      "file": "src/click/core.py",
+      "line": 1035,
+      "parameters": "self, name: str | None, context_settings: cabc.MutableMapping[str, t.Any] | None=None, callback: t.Callable[..., t.Any] | None=None, params: list[Parameter] | None=None, help: str | None=None, epilog: str | None=None, short_help: str | None=None, options_metavar: str | None='[OPTIONS]', add_help_option: bool=True, no_args_is_help: bool=False, hidden: bool=False, deprecated: bool | str=False",
+      "conditions": [
+        "context_settings is None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Command.format_epilog",
+      "file": "src/click/core.py",
+      "line": 1319,
+      "parameters": "self, ctx: Context, formatter: HelpFormatter",
+      "conditions": [
+        "self.epilog"
+      ],
+      "exceptions": [],
+      "documentation": "Writes the epilog into the formatter if it exists.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Command.make_context",
+      "file": "src/click/core.py",
+      "line": 1328,
+      "parameters": "self, info_name: str | None, args: list[str], parent: Context | None=None, **extra: t.Any",
+      "conditions": [
+        "key not in extra"
+      ],
+      "exceptions": [],
+      "documentation": "This function when given an info name and arguments will kick\noff the parsing and create a new :class:`Context`.  It does not\ninvoke the actual command callback though.\n\nTo quickly customize the context class used without overriding\nthis method, set the :attr:`context_class` attribute.\n\n:param info_name: the info name for this invocation.  Generally this\n                  is the most descriptive name for the script or\n                  command.  For the toplevel script it's usually\n                  the name of the script, for commands below it's\n                  the name of the command.\n:param args: the arguments to parse as list of strings.\n:param parent: the parent context if available.\n:param extra: extra keyword arguments forwarded to the context\n              constructor.\n\n.. versionchanged:: 8.0\n    Added the :attr:`context_class` attribute.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Context.abort",
+      "file": "src/click/core.py",
+      "line": 815,
+      "parameters": "self",
+      "conditions": [],
+      "exceptions": [
+        "Abort()"
+      ],
+      "documentation": "Aborts the script.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Context.ensure_object",
+      "file": "src/click/core.py",
+      "line": 752,
+      "parameters": "self, object_type: type[V]",
+      "conditions": [
+        "rv is None"
+      ],
+      "exceptions": [],
+      "documentation": "Like :meth:`find_object` but sets the innermost object to a\nnew instance of `object_type` if it does not exist.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Context.exit",
+      "file": "src/click/core.py",
+      "line": 819,
+      "parameters": "self, code: int=0",
+      "conditions": [],
+      "exceptions": [
+        "Exit(code)"
+      ],
+      "documentation": "Exits the application with a given exit code.\n\n.. versionchanged:: 8.2\n    Callbacks and context managers registered with :meth:`call_on_close`\n    and :meth:`with_resource` are closed before exiting.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Context.fail",
+      "file": "src/click/core.py",
+      "line": 807,
+      "parameters": "self, message: str",
+      "conditions": [],
+      "exceptions": [
+        "UsageError(message, self)"
+      ],
+      "documentation": "Aborts the execution of the program with a specific error\nmessage.\n\n:param message: the error message to fail with.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Context.find_object",
+      "file": "src/click/core.py",
+      "line": 740,
+      "parameters": "self, object_type: type[V]",
+      "conditions": [
+        "isinstance(node.obj, object_type)"
+      ],
+      "exceptions": [],
+      "documentation": "Finds the closest object of a given type.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Group.result_callback",
+      "file": "src/click/core.py",
+      "line": 1892,
+      "parameters": "self, replace: bool=False",
+      "conditions": [
+        "old_callback is None or replace"
+      ],
+      "exceptions": [],
+      "documentation": "Adds a result callback to the command.  By default if a\nresult callback is already registered this will chain them but\nthis can be disabled with the `replace` parameter.  The result\ncallback is invoked with the return value of the subcommand\n(or the list of return values from all subcommands if chaining\nis enabled) as well as the parameters as they would be passed\nto the main callback.\n\nExample::\n\n    @click.group()\n    @click.option('-i', '--input', default=23)\n    def cli(input):\n        return 42\n\n    @cli.result_callback()\n    def process_result(result, input):\n        return result + input\n\n:param replace: if set to `True` an already existing result\n                callback will be removed.\n\n.. versionchanged:: 8.0\n    Renamed from ``resultcallback``.\n\n.. versionadded:: 3.0",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Group.to_info_dict",
+      "file": "src/click/core.py",
+      "line": 1763,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "command is None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Option.flag_activation_value",
+      "file": "src/click/core.py",
+      "line": 3042,
+      "parameters": "self",
+      "conditions": [
+        "self.flag_value is UNSET"
+      ],
+      "exceptions": [],
+      "documentation": "Value the function receives when this flag is activated on the command line.\n\nResolves a missing :attr:`flag_value` to ``True`` for actual flag options and\n``None`` otherwise. Used by the parser bridge (:meth:`add_to_parser`) and the\nruntime (:meth:`consume_value`) so :attr:`flag_value` can keep the :data:`UNSET`\nsentinel for \"did the user pass one?\" introspection.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Option.get_default",
+      "file": "src/click/core.py",
+      "line": 3195,
+      "parameters": "self, ctx: Context, call: bool=True",
+      "conditions": [
+        "value is raw and call and callable(value)"
+      ],
+      "exceptions": [],
+      "documentation": "Return the default value for this option.\n\nSeveral auto-derived defaults are resolved lazily here rather than eagerly in\n:meth:`__init__`. This keeps :attr:`default` raw at construction time, so\n``self.default is UNSET`` reliably answers \"did the user pass a default?\" for\nfeature-switch-group arbitration and for anything else that needs to distinguish\n\"absent\" from a chosen value. The resolution rules live in\n:meth:`_resolve_lazy_default`.\n\n.. versionchanged:: 8.5.0\n    ``UNSET`` defaults for boolean and multi flags are now resolved here instead\n    of being coerced in :meth:`__init__`. Reading :attr:`default` directly\n    returns the user-supplied value (or ``UNSET`` if none was passed) rather\n    than the auto-derived one.\n\n.. versionchanged:: 8.3.3\n    ``default=True`` is no longer substituted with ``flag_value`` for boolean\n    flags, fixing negative boolean flags like\n    ``flag_value=False, default=True``.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Option.get_error_hint",
+      "file": "src/click/core.py",
+      "line": 3229,
+      "parameters": "self, ctx: Context | None",
+      "conditions": [
+        "self.show_envvar and self.envvar is not None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Parameter.value_from_envvar",
+      "file": "src/click/core.py",
+      "line": 2714,
+      "parameters": "self, ctx: Context",
+      "conditions": [
+        "rv is not None and self.nargs != 1"
+      ],
+      "exceptions": [],
+      "documentation": "Process the raw environment variable string for this parameter.\n\nReturns the string as-is or splits it into a sequence of strings if the\nparameter is expecting multiple values (i.e. its :attr:`nargs` property is set\nto a value other than ``1``).\n\n:meta private:",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "argument",
+      "file": "src/click/decorators.py",
+      "line": 324,
+      "parameters": "*param_decls: str, cls: type[Argument] | None=None, **attrs: t.Any",
+      "conditions": [
+        "cls is None"
+      ],
+      "exceptions": [],
+      "documentation": "Attaches an argument to the command.  All positional arguments are\npassed as parameter declarations to :class:`Argument`; all keyword\narguments are forwarded unchanged (except ``cls``).\nThis is equivalent to creating an :class:`Argument` instance manually\nand attaching it to the :attr:`Command.params` list.\n\nFor the default argument class, refer to :class:`Argument` and\n:class:`Parameter` for descriptions of parameters.\n\n:param cls: the argument class to instantiate.  This defaults to\n            :class:`Argument`.\n:param param_decls: Passed as positional arguments to the constructor of\n    ``cls``.\n:param attrs: Passed as keyword arguments to the constructor of ``cls``.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "option",
+      "file": "src/click/decorators.py",
+      "line": 352,
+      "parameters": "*param_decls: str, cls: type[Option] | None=None, **attrs: t.Any",
+      "conditions": [
+        "cls is None"
+      ],
+      "exceptions": [],
+      "documentation": "Attaches an option to the command.  All positional arguments are\npassed as parameter declarations to :class:`Option`; all keyword\narguments are forwarded unchanged (except ``cls``).\nThis is equivalent to creating an :class:`Option` instance manually\nand attaching it to the :attr:`Command.params` list.\n\nFor the default option class, refer to :class:`Option` and\n:class:`Parameter` for descriptions of parameters.\n\n:param cls: the option class to instantiate.  This defaults to\n            :class:`Option`.\n:param param_decls: Passed as positional arguments to the constructor of\n    ``cls``.\n:param attrs: Passed as keyword arguments to the constructor of ``cls``.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "pass_meta_key",
+      "file": "src/click/decorators.py",
+      "line": 100,
+      "parameters": "key: str, *, doc_description: str | None=None",
+      "conditions": [
+        "doc_description is None"
+      ],
+      "exceptions": [],
+      "documentation": "Create a decorator that passes a key from\n:attr:`click.Context.meta` as the first argument to the decorated\nfunction.\n\n:param key: Key in ``Context.meta`` to pass.\n:param doc_description: Description of the object being passed,\n    inserted into the decorator's docstring. Defaults to \"the 'key'\n    key from Context.meta\".\n\n.. versionadded:: 8.0",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "password_option",
+      "file": "src/click/decorators.py",
+      "line": 404,
+      "parameters": "*param_decls: str, **kwargs: t.Any",
+      "conditions": [
+        "not param_decls"
+      ],
+      "exceptions": [],
+      "documentation": "Add a ``--password`` option which prompts for a password, hiding\ninput and asking to enter the value again for confirmation.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--password\"``.\n:param kwargs: Extra arguments are passed to :func:`option`.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ClickException.show",
+      "file": "src/click/exceptions.py",
+      "line": 57,
+      "parameters": "self, file: t.IO[t.Any] | None=None",
+      "conditions": [
+        "file is None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "FileError.__init__",
+      "file": "src/click/exceptions.py",
+      "line": 348,
+      "parameters": "self, filename: str, hint: str | None=None",
+      "conditions": [
+        "hint is None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "NoSuchCommand.format_message",
+      "file": "src/click/exceptions.py",
+      "line": 298,
+      "parameters": "self",
+      "conditions": [
+        "not self.possibilities"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "NoSuchOption.format_message",
+      "file": "src/click/exceptions.py",
+      "line": 262,
+      "parameters": "self",
+      "conditions": [
+        "not self.possibilities"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "HelpFormatter.write_paragraph",
+      "file": "src/click/formatting.py",
+      "line": 208,
+      "parameters": "self",
+      "conditions": [
+        "self.buffer"
+      ],
+      "exceptions": [],
+      "documentation": "Writes a paragraph into the buffer.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "join_options",
+      "file": "src/click/formatting.py",
+      "line": 302,
+      "parameters": "options: cabc.Iterable[str]",
+      "conditions": [
+        "prefix == '/'"
+      ],
+      "exceptions": [],
+      "documentation": "Given a list of option strings this joins them in the most appropriate\nway and returns them in the form ``(formatted_string,\nany_prefix_is_slash)`` where the second item in the tuple is a flag that\nindicates if any of the option prefixes was a slash.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "FishComplete.format_completion",
+      "file": "src/click/shell_completion.py",
+      "line": 504,
+      "parameters": "self, item: CompletionItem[str]",
+      "conditions": [
+        "item.help"
+      ],
+      "exceptions": [],
+      "documentation": ".. versionchanged:: 8.4.2\n    Escape newlines and replace tabs with spaces in the help text to\n    fix completion errors with multi-line help strings.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "PowerShellComplete.format_completion",
+      "file": "src/click/shell_completion.py",
+      "line": 542,
+      "parameters": "self, item: CompletionItem[str]",
+      "conditions": [
+        "item.help"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ShellComplete.format_completion",
+      "file": "src/click/shell_completion.py",
+      "line": 368,
+      "parameters": "self, item: CompletionItem[str]",
+      "conditions": [],
+      "exceptions": [
+        "NotImplementedError"
+      ],
+      "documentation": "Format a completion item into the form recognized by the\nshell script. This must be implemented by subclasses.\n\n:param item: Completion item to format.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ShellComplete.get_completion_args",
+      "file": "src/click/shell_completion.py",
+      "line": 347,
+      "parameters": "self",
+      "conditions": [],
+      "exceptions": [
+        "NotImplementedError"
+      ],
+      "documentation": "Use the env vars defined by the shell script to return a\ntuple of ``args, incomplete``. This must be implemented by\nsubclasses.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "add_completion_class",
+      "file": "src/click/shell_completion.py",
+      "line": 565,
+      "parameters": "cls: type[_ShellCompleteT], name: str | None=None",
+      "conditions": [
+        "name is None"
+      ],
+      "exceptions": [],
+      "documentation": "Register a :class:`ShellComplete` subclass under the given name.\nThe name will be provided by the completion instruction environment\nvariable during completion.\n\n:param cls: The completion class that will handle completion for the\n    shell.\n:param name: Name to register the class under. Defaults to the\n    class's ``name`` attribute.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "clear",
+      "file": "src/click/termui.py",
+      "line": 602,
+      "parameters": "",
+      "conditions": [
+        "not isatty(sys.stdout)"
+      ],
+      "exceptions": [],
+      "documentation": "Clears the terminal screen.  This will have the effect of clearing\nthe whole visible space of the terminal and moving the cursor to the\ntop left.  This does not do anything if not connected to a terminal.\n\n.. versionadded:: 2.0",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "getchar",
+      "file": "src/click/termui.py",
+      "line": 947,
+      "parameters": "echo: bool=False",
+      "conditions": [
+        "_getchar is None"
+      ],
+      "exceptions": [],
+      "documentation": "Fetches a single character from the terminal and returns it.  This\nwill always return a unicode character and under certain rare\ncircumstances this might return more than one character.  The\nsituations which more than one character is returned is when for\nwhatever reason multiple characters end up in the terminal buffer or\nstandard input was not actually a terminal.\n\nNote that this will always read from the terminal, even if something\nis piped into the standard input.\n\nNote for Windows: in rare cases when typing non-ASCII characters, this\nfunction might wait for a second character and then return both at once.\nThis is because certain Unicode characters look like special-key markers.\n\n.. versionadded:: 2.0\n\n:param echo: if set to `True`, the character read will also show up on\n             the terminal.  The default is to not show it.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "secho",
+      "file": "src/click/termui.py",
+      "line": 780,
+      "parameters": "message: t.Any | None=None, file: t.IO[t.AnyStr] | None=None, nl: bool=True, err: bool=False, color: bool | None=None, **styles: t.Any",
+      "conditions": [
+        "message is not None and (not isinstance(message, (bytes, bytearray)))"
+      ],
+      "exceptions": [],
+      "documentation": "This function combines :func:`echo` and :func:`style` into one\ncall.  As such the following two calls are the same::\n\n    click.secho('Hello World!', fg='green')\n    click.echo(click.style('Hello World!', fg='green'))\n\nAll keyword arguments are forwarded to the underlying functions\ndepending on which one they go with.\n\nNon-string types will be converted to :class:`str`. However,\n:class:`bytes` are passed directly to :meth:`echo` without applying\nstyle. If you want to style bytes that represent text, call\n:meth:`bytes.decode` first.\n\n.. versionchanged:: 8.0\n    A non-string ``message`` is converted to a string. Bytes are\n    passed through without style applied.\n\n.. versionadded:: 2.0",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "CliRunner.isolated_filesystem",
+      "file": "src/click/testing.py",
+      "line": 742,
+      "parameters": "self, temp_dir: str | os.PathLike[str] | None=None",
+      "conditions": [
+        "temp_dir is None"
+      ],
+      "exceptions": [],
+      "documentation": "A context manager that creates a temporary directory and\nchanges the current working directory to it. This isolates tests\nthat affect the contents of the CWD to prevent them from\ninterfering with each other.\n\n.. warning::\n    This helper predates Python 3 and modern pytest, and is not\n    thread-safe: it relies on :func:`os.chdir`, which mutates\n    process-global state, and :meth:`invoke` swaps the\n    process-global standard streams too. Parallelize tests with\n    processes (``pytest-xdist``), not threads. Locking the\n    runner (:pr:`3511`, :pr:`3520`, :pr:`3530`) and a\n    ``set_filesystem()`` API (:issue:`3123`) were declined:\n    neither removes the global-state mutation. See :issue:`3700`\n    and :issue:`3501`.\n\n:param temp_dir: Create the temporary directory under this\n    directory. If given, the created directory is not removed\n    when exiting.\n\n.. deprecated:: 8.5.0\n    Will be removed in Click 9.0. Use\n    :class:`tempfile.TemporaryDirectory` or pytest's\n    ``tmp_path`` fixture with absolute paths instead.\n\n.. versionchanged:: 8.0\n    Added the ``temp_dir`` parameter.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "CliRunner.make_env",
+      "file": "src/click/testing.py",
+      "line": 389,
+      "parameters": "self, overrides: cabc.Mapping[str, str | None] | None=None",
+      "conditions": [
+        "overrides"
+      ],
+      "exceptions": [],
+      "documentation": "Returns the environment overrides for invoking a script.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "BoolParamType.convert",
+      "file": "src/click/types.py",
+      "line": 859,
+      "parameters": "self, value: t.Any, param: Parameter | None, ctx: Context | None",
+      "conditions": [
+        "normalized is None"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "BoolParamType.str_to_bool",
+      "file": "src/click/types.py",
+      "line": 845,
+      "parameters": "value: str | bool",
+      "conditions": [
+        "isinstance(value, bool)"
+      ],
+      "exceptions": [],
+      "documentation": "Convert a string to a boolean value.\n\nIf the value is already a boolean, it is returned as-is. If the value is a\nstring, it is stripped of whitespaces and lower-cased, then checked against\nthe known boolean states pre-defined in the `BoolParamType.bool_states` mapping\nabove.\n\nReturns `None` if the value does not match any known boolean state.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Choice.shell_complete",
+      "file": "src/click/types.py",
+      "line": 484,
+      "parameters": "self, ctx: Context, param: Parameter, incomplete: str",
+      "conditions": [
+        "self.case_sensitive"
+      ],
+      "exceptions": [],
+      "documentation": "Complete choices that start with the incomplete value.\n\n:param ctx: Invocation context for this command.\n:param param: The parameter that is requesting completion.\n:param incomplete: Value being completed. May be empty.\n\n.. versionadded:: 8.0",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "FuncParamType.convert",
+      "file": "src/click/types.py",
+      "line": 264,
+      "parameters": "self, value: _ValueT_contra, param: Parameter | None, ctx: Context | None",
+      "conditions": [
+        "not message"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ParamType.fail",
+      "file": "src/click/types.py",
+      "line": 204,
+      "parameters": "self, message: str, param: Parameter | None=None, ctx: Context | None=None",
+      "conditions": [],
+      "exceptions": [
+        "BadParameter(message, ctx=ctx, param=param)"
+      ],
+      "documentation": "Helper method to fail with an invalid value message.",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "ParamType.to_info_dict",
+      "file": "src/click/types.py",
+      "line": 111,
+      "parameters": "self",
+      "conditions": [
+        "hasattr(self, 'name')"
+      ],
+      "exceptions": [],
+      "documentation": "Gather information that could be useful for a tool generating\nuser-facing documentation.\n\nUse :meth:`click.Context.to_info_dict` to traverse the entire\nCLI structure.\n\n.. versionadded:: 8.0",
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "Tuple.convert",
+      "file": "src/click/types.py",
+      "line": 1274,
+      "parameters": "self, value: t.Any, param: Parameter | None, ctx: Context | None",
+      "conditions": [
+        "len_value != len_type"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "UUIDParameterType.convert",
+      "file": "src/click/types.py",
+      "line": 880,
+      "parameters": "self, value: uuid.UUID | str, param: Parameter | None, ctx: Context | None",
+      "conditions": [
+        "isinstance(value, uuid.UUID)"
+      ],
+      "exceptions": [],
+      "documentation": null,
+      "status": "candidate_only",
+      "score": 1
+    },
+    {
+      "symbol": "make_str",
+      "file": "src/click/utils.py",
+      "line": 52,
+      "parameters": "value: t.Any",
+      "conditions": [
+        "isinstance(value, bytes)"
+      ],
+      "exceptions": [],
+      "documentation": "Converts a value into a valid string.",
+      "status": "candidate_only",
+      "score": 1
+    }
+  ]
+}

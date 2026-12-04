@@ -4,6 +4,9 @@ __pycache__/
 .env
 .env.*
 repositories/
-evidence/
+evidence/*
+!evidence/baseline.log
+!evidence/baseline-summary.json
+!evidence/capabilities.json
 prototype_output/
 *.log

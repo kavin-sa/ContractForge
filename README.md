@@ -1,25 +1,49 @@
-# ContractForge — Phase 1
-Foundation only; not a completed hackathon submission.
+# ContractForge
 
-Use Python 3.12 in Linux/WSL2. From this directory:
+ContractForge is a Track 1 Coding Task Factory prototype for the Innodata AI Hackathon. It analyzes a supplied software repository, records candidate behavioral capabilities, and is being extended toward reproducible feature-development tasks.
+
+## Current status
+
+The current codebase contains the Phase 4 finite-domain symbolic core and Phase 3 static discovery pipeline. The approved Pallets/Click source is checked out at tag `8.5.0` and commit `8b19813f2bfca99f1018a587a8cf54fc959f2e5d`. The upstream baseline test run passed in the recorded environment; see `evidence/baseline.log` and `evidence/baseline-summary.json`.
+
+The static discovery output in `evidence/capabilities.json` is a list of candidates only. It does not prove novelty, task suitability, or correctness. The older `contracts.py` range transformation remains an experiment and is not one of the generated tasks.
+
+No task packages have yet been certified. The participant-specific guide and task-interface specification were not present in the recovered project or the connected Drive/Library sources. Harbor `0.25.0` is installed in the local environment, but Docker is unavailable there, so Harbor container execution and oracle validation have not been performed. Do not report generated tasks or Harbor validation as complete until those gates have actually passed.
+
+## Environment setup
+
+Use Python 3.12. The approved repository is `https://github.com/pallets/click.git`, pinned to the `8.5.0` release commit above.
 
 ```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install pytest
- git clone https://github.com/pallets/click.git repositories/click
- git -C repositories/click checkout --detach 8.5.0
+python -m pip install -r requirements-harness.txt
+git clone https://github.com/pallets/click.git repositories/click
+git -C repositories/click checkout --detach 8.5.0
+test "$(git -C repositories/click rev-parse HEAD)" = "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
 python -m pip install -e repositories/click
-python main.py --repo repositories/click
 ```
 
-Check evidence/baseline.log and evidence/repository.json. The origin check is a local safeguard, not cryptographic proof of upstream provenance. Verify the commit against the official remote before submission. Next install and verify Docker and `harbor==0.25.*` in a compatible environment. No Harbor packages are generated in this phase. Contract extraction, transformation, symbolic verification, feature synthesis, upstream novelty checks, packaging and validation remain to be implemented. No API keys are needed for this phase.
+The pinned harness dependencies are in `requirements-harness.txt`. Click is installed from the pinned approved checkout, not substituted with a package from another repository.
 
-## Phase 2: finite-domain contract prototype
-Install `click` and `pytest` in a virtual environment (or install the verified Click checkout in editable mode). Run `python contracts.py` and `python -m pytest -q test_contracts.py`. The prototype probes the imported Click version, transforms range rejection into an opt-in fallback policy, and emits a draft requirement and parameterized tests. It is a single hardcoded capability adapter, not yet an automatic discovery factory. No upstream novelty check, reference patch, Z3 verification or Harbor validation has been performed. The generated tests are exploratory and not an official task package. The baseline probe uses the installed Click package, not a verified Git commit.
+## Run the prototype
 
-## Phase 3: compliance-first discovery
-Run `python main.py --repo /absolute/path/to/click --output evidence` after installing the exact checkout with `pip install -e /absolute/path/to/click`. Evidence must be outside the checkout. The pipeline checks origin, clean state, commit format, imported Click location and baseline pytest status before emitting capabilities.json. Origin checking alone is not cryptographic proof of upstream provenance: verify the commit against the official remote. Discovery ranks static public API candidates, not verified novel features. The earlier contracts.py demo is experimental only and must not be submitted as a generated task. Docker/Harbor validation, upstream novelty review and automated task synthesis remain pending.
+Run source inspection and baseline verification from the project root. Evidence is written outside the Click checkout:
 
-## Phase 4: finite-domain symbolic core
-`symbolic.py` compiles declarative equality predicates into exhaustive finite-domain test vectors, rejects missing/conflicting outcomes, and supports opt-in policy transformations preserving baseline outcomes when disabled. `python -m pytest -q` runs local unit tests. This is not Z3 integration or a completed task factory. The older range prototype is experimental only. No official tasks are validated. Next: connect verified repository evidence to contract proposals, then synthesize and validate Harbor packages. Do not submit this version as a completed pipeline.
+```bash
+python main.py --repo repositories/click --output evidence
+```
+
+Run ContractForge's local unit tests:
+
+```bash
+python -m pytest -q test_contracts.py test_discovery.py test_symbolic.py
+```
+
+Harbor task authoring and execution use the installed Harbor `0.25.x` CLI. The eventual packages must follow the participant-provided task interface as well as Harbor's task format; the interface must be inspected before package generation.
+
+## Compliance and validation
+
+Each task must identify its starting repository version and contain clear requirements, a working reference implementation, feature tests, and regression checks. Validation must show that the reference implementation passes, feature tests fail for missing or incorrect behavior, and the existing regression suite remains green. See `HACKATHON_COMPLIANCE.md` for the verified requirements and current evidence gaps.
+
+Candidate generation is not the same as upstream novelty review. Candidate features must be checked against the pinned base and upstream Click history before they are proposed. Any manual review or correction must be documented. Results and limitations must be reported from actual runs only.

@@ -1,0 +1,33 @@
+{
+  "source": {
+    "repository": "https://github.com/pallets/click.git",
+    "tag": "8.5.0",
+    "tag_object": "9e17c52f00a9d1e1479cfb44130ac1ecc47e3938",
+    "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+    "tree": "2955d48825c98fd7dcbc60eb41cf18a952a2c0a3",
+    "commit_date": "2026-08-21"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pytest": "9.2.0",
+    "harbor": "0.25.0",
+    "click_install": "editable install from the pinned approved checkout"
+  },
+  "baseline": {
+    "command": "python -m pytest -q",
+    "working_directory": "repositories/click",
+    "exit_code": 0,
+    "passed": 1991,
+    "skipped": 24,
+    "deselected": 31000,
+    "xfailed": 1,
+    "duration_seconds": 10.71,
+    "run_date": "2026-12-04",
+    "log": "baseline.log"
+  },
+  "limitations": [
+    "The participant-specific guide and task-interface specification were not available in the recovered project or connected Drive/Library sources.",
+    "Docker is unavailable in the execution environment; Harbor container and oracle runs have not been performed.",
+    "Static capability candidates are not evidence of novelty or task validity."
+  ]
+}
