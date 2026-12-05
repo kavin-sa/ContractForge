@@ -1,0 +1,37 @@
+name: Grade generated Click tasks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [boolconsensus, intincreasing, floatbounds, stringhistogram, intruns]
+        agent: [nop, oracle]
+    env:
+      HARBOR_TELEMETRY: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install harbor==0.25.0
+      - run: harbor run -p generated/${{ matrix.task }} -a ${{ matrix.agent }} -k 1 -o jobs --no-delete -y
+      - name: Check the trial reward
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          trials = [json.loads(p.read_text()) for p in Path('jobs').glob('*/*/result.json')]
+          assert len(trials) == 1
+          result = trials[0]
+          assert not result.get('exception_info'), result
+          assert result['verifier_result']['rewards']['reward'] == int('${{ matrix.agent }}' == 'oracle'), result
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.task }}-${{ matrix.agent }}
+          path: jobs/
