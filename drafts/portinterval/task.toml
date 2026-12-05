@@ -1,0 +1,5 @@
+schema_version = "1.0"
+[task]
+name = "contractforge/portinterval"
+[verifier]
+environment_mode = "shared"

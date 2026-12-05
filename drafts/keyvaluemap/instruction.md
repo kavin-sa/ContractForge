@@ -1,0 +1,1 @@
+In pallets/click at 8b19813f2bfca99f1018a587a8cf54fc959f2e5d, expose click.KeyValueMap as a ParamType subclass with a zero-argument constructor. Parse comma-separated key=value fields into a dict. Keys match [A-Za-z_][A-Za-z_0-9]*. Reject duplicate keys. Values may be empty or contain equals signs. Raise click.BadParameter for malformed strings and non-string input to convert.
