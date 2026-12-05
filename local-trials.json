@@ -1,0 +1,72 @@
+{
+  "DurationSeconds": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "7 failed in 0.13s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "7 passed in 0.03s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.58s"
+    }
+  },
+  "PortInterval": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "7 failed in 0.11s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "7 passed in 0.02s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.57s"
+    }
+  },
+  "EscapedList": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "7 failed in 0.11s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "7 passed in 0.02s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.93s"
+    }
+  },
+  "ByteQuantity": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "7 failed in 0.11s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "7 passed in 0.03s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.78s"
+    }
+  },
+  "KeyValueMap": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "7 failed in 0.16s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "7 passed in 0.03s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.01s"
+    }
+  }
+}

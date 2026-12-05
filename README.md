@@ -1,3 +1,7 @@
+# Draft package milestone
+
+Run `python build_tasks.py` from this directory to regenerate five independent parameter-type tasks from authored specifications. Run `python local_trials.py` for baseline feature failures, passing reference features and upstream regression results. Each trial uses a fresh archive of the pinned source. Run `python package_validation.py drafts` for static Harbor checks. A Docker-enabled runner is required to verify the container images and artifact transfer. See `local-trials.json` for host results. Upstream novelty and participant-guide review are pending.
+
 # ContractForge
 
 ContractForge is a Track 1 Coding Task Factory prototype for the Innodata AI Hackathon. It analyzes a supplied software repository, records candidate behavioral capabilities, and is being extended toward reproducible feature-development tasks.
@@ -40,7 +44,7 @@ Run ContractForge's local unit tests:
 python -m pytest -q test_contracts.py test_discovery.py test_symbolic.py
 ```
 
-Harbor task authoring and execution use the installed Harbor `0.25.x` CLI. The eventual packages must follow the participant-provided task interface as well as Harbor's task format; the interface must be inspected before package generation.
+Harbor task authoring and execution use the installed Harbor `0.25.x` CLI. The eventual packages must follow the participant-provided task interface as well as Harbor's task format; the participant interface still needs review before submission.
 
 For a directory containing Harbor tasks, run the static package gate with:
 
