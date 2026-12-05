@@ -47,6 +47,7 @@ def build():
         write(root,'tests/test_feature.py',f'import click\nimport pytest\n\n@pytest.mark.parametrize("raw, expected", {list(good.items())!r})\ndef test_valid(raw, expected):\n    assert click.{name}().convert(raw,None,None) == expected\n\n@pytest.mark.parametrize("raw", {bad+[42]!r})\ndef test_invalid(raw):\n    with pytest.raises(click.BadParameter): click.{name}().convert(raw,None,None)\n')
         write(root,'environment/Dockerfile',f'FROM python:3.12.16\nRUN git clone https://github.com/pallets/click.git /app && git -C /app checkout --detach {PIN}\nWORKDIR /app\nRUN pip install pytest==9.2.0 -e .\n')
         write(root,'tests/test.sh','#!/bin/sh\nset -eu\ncd /app\nmkdir -p /logs/verifier\necho 0 > /logs/verifier/reward.txt\npython -m pytest -q /tests/test_feature.py && python -m pytest -q tests && echo 1 > /logs/verifier/reward.txt\n')
-        write(root,'task.toml',f'schema_version = "1.0"\n[task]\nname = "contractforge/{name.lower()}"\n[verifier]\nenvironment_mode = "shared"\n')
+        write(root,'tests/Dockerfile',(root/'environment/Dockerfile').read_text() + 'COPY . /tests/\n')
+        write(root,'task.toml',f'schema_version = "1.4"\nartifacts = ["/app/src/click"]\n[task]\nname = "contractforge/{name.lower()}"\n[verifier]\nenvironment_mode = "separate"\n')
 
 if __name__ == '__main__': build()
