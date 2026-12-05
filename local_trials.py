@@ -7,13 +7,14 @@ import sys
 import tarfile
 import tempfile
 from pathlib import Path
-from build_tasks import PIN, REPO, SPECS
+from build_tasks import PIN, REPO
+from factory import specs
 
 def main():
     source = subprocess.check_output(['git','-C',REPO,'archive',PIN])
     report = {}
-    for name, *_ in SPECS:
-        task = Path('drafts',name.lower()).resolve()
+    for name, *_ in specs(REPO):
+        task = Path('generated',name.lower()).resolve()
         with tempfile.TemporaryDirectory() as tmp:
             with tarfile.open(fileobj=io.BytesIO(source)) as archive:
                 archive.extractall(tmp,filter='data')
@@ -23,8 +24,8 @@ def main():
                 return {'code':trial.returncode,'summary':trial.stdout.strip().splitlines()[-1]}
             feature = str(task/'tests/test_feature.py')
             before = check(feature)
-            script = (task/'solution/solve.sh').read_text().replace('cd /app\n','')
-            subprocess.run(['sh','-eu'],input=script,text=True,cwd=tmp,check=True)
+            script = (task/"solution/reference.patch").read_bytes()
+            subprocess.run(["git","apply","-"],input=script,cwd=tmp,check=True)
             after = check(feature)
             regression = check('tests')
             report[name] = dict(baseline_feature=before,reference_feature=after,reference_regression=regression)

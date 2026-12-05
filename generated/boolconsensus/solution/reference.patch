@@ -1,0 +1,26 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1420,3 +1420,16 @@
+     default: str
+     range: str
+     required: str
++
++class BoolConsensus(ParamType):
++    name = "boolconsensus"
++    def convert(self, value, param, ctx):
++        if isinstance(value, str):
++            from itertools import groupby
++            from collections import Counter
++            import math
++            fields = value.split(',')
++            if all(fields):
++                values = [BOOL.convert(field,param,ctx) for field in fields]
++                if len(set(values)) == 1: return values[0]
++        self.fail("Invalid value", param, ctx)
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -142,3 +142,4 @@
+         return _get_text_stream
+ 
+     raise AttributeError(name)
++from .types import BoolConsensus as BoolConsensus
