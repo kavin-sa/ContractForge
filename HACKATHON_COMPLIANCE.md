@@ -29,3 +29,7 @@ Run `python verifier_trials.py` to reproduce local scores. Docker validation use
 OpenAI ChatGPT and Codex assisted with development, packaging and documentation. The factory and verifier run without model calls or API keys. Runtime components include Python, Git, pytest, Click, Harbor and Docker. The walkthrough records local generation and static validation. Docker run evidence must be supplied separately.
 
 The source repository uses the BSD-3-Clause license. Each task records this license, repository URL and full starting commit. The generated tests use local inputs.
+
+## Upstream behavior comparison
+
+At upstream snapshot 08b803cf32ceb2ae6a772c62d5da42757a897d44, the built-in BoolParamType parses one token. BoolConsensus additionally checks agreement across tokens. IntRange and FloatRange constrain individual numeric values. IntIncreasing checks ordering between successive values and FloatBounds computes a span between two finite values. StringParamType converts an individual string. Tuple converts a fixed number of positional components and preserves their values. StringHistogram aggregates repeated tokens across the input, while IntRuns aggregates adjacent equal integers. This review covers the built-in parameter types at that snapshot. External plugins and subsequent upstream changes were outside the comparison.

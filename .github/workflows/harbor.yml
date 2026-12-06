@@ -1,5 +1,9 @@
 name: Grade generated Click tasks
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['generated/**', '.github/workflows/harbor.yml']
 permissions:
   contents: read
 jobs:
