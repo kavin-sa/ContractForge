@@ -23,3 +23,7 @@ rewards in `evidence/local-verifier-scores.json`. See
 [the technical notes](HACKATHON_COMPLIANCE.md) for the task rules and validation scope.
 
 [Open the standalone task explorer](demo/index.html) after downloading it. The [Harbor matrix](evidence/harbor-matrix.json) records the ten verified container rewards.
+
+## Studio demo
+
+[Watch the walkthrough on Google Drive](https://drive.google.com/file/d/1cPIRc14Ecx8jmWkdf9jxlCWmCNBRG-do/view). It shows package generation followed by the updated Studio running inputs across all five tasks. The browser playground simulates the rules. The results panel displays recorded Harbor Docker scores.
