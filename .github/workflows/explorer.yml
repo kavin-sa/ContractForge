@@ -39,24 +39,35 @@ jobs:
                   for button in tasks.all():
                       button.click()
                       assert page.locator("#title").inner_text() == button.inner_text()
-                      for option in page.locator("#choice option").all():
+                      for option in page.locator("#choice option").all()[1:]:
                           page.select_option("#choice", option.get_attribute("value"))
                           assert page.locator("#result").inner_text().strip()
+                  for task, raw, expected in [
+                      ("IntRuns", "7,07,3,7", "3 consecutive runs"),
+                      ("BoolConsensus", "Y,true", "Consensus: true"),
+                      ("FloatBounds", "-1.5,4", "Span: 5.5"),
+                      ("StringHistogram", "red,red,Blue", "2 distinct labels"),
+                  ]:
+                      page.get_by_role("button", name=task, exact=True).click()
+                      page.locator("#expression").fill(raw)
+                      page.locator("#traceForm button").click()
+                      assert expected in page.locator("#trace").inner_text()
                   page.get_by_role("button", name="IntRuns").click()
+                  assert page.locator("#expression").input_value() == "7,07,3,7"
                   page.locator("summary").first.click()
                   assert page.locator("#brief").is_visible()
                   page.locator("summary").first.click()
                   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                   page.get_by_role("button", name="IntIncreasing").click()
-                  page.screenshot(path=f"explorer-{width}-midnight.png", full_page=True)
+                  page.screenshot(path=f"studio-{width}-light.png", full_page=True)
                   page.locator("#theme").click()
                   assert page.locator("#theme").get_attribute("aria-pressed") == "true"
-                  page.screenshot(path=f"explorer-{width}-daylight.png", full_page=True)
+                  page.screenshot(path=f"studio-{width}-dark.png", full_page=True)
                   assert not errors, errors
                   page.close()
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: explorer-previews
-          path: explorer-*.png
+          path: studio-*.png
 
