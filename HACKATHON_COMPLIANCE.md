@@ -16,17 +16,17 @@ The factory parses annotated exports in Click's types module. A runtime probe ch
 | StringHistogram | Aggregates counts across the sequence while preserving first appearance |
 | IntRuns | Counts consecutive equal converted integers and preserves separate runs |
 
-All tasks exercise Click parameter types. The generator currently uses a finite policy catalogue. Searching the 3,330 commits reachable in the available upstream clone returned no source-history matches for the five API names under src/click. Equivalent functionality with different names still requires review.
+All tasks exercise Click parameter types. The generator currently uses a finite policy catalogue. Searching the 3,330 commits reachable in the available upstream clone returned no source-history matches for the five API names under src/click. The built-in behavior comparison appears below.
 
 ## Grading and evidence
 
 The verifier compares pytest outcomes with both manifests using node IDs. Any failed regression or missing required regression pass yields zero. With regressions intact, the reward is the fraction of required feature tests that pass. A missing feature ID yields zero. Baseline and reference evaluations run in separate clean archives in the local verifier harness. Its mutation checks exercise an incorrect return value and an intentionally failing regression check.
 
-Run `python verifier_trials.py` to reproduce local scores. Docker validation uses the workflow in `.github/workflows/harbor.yml`. It invokes Harbor 0.25.0 once per task and agent, asserts the expected rewards, and retains job artifacts. Docker execution and its logs remain pending.
+Run `python verifier_trials.py` to reproduce local scores. Docker validation uses the workflow in `.github/workflows/harbor.yml`. It invokes Harbor 0.25.0 once per task and agent, asserts the expected rewards, and retains job artifacts. All ten trials completed with the expected rewards. See [the matrix](evidence/harbor-matrix.json) and [the Docker logs](https://github.com/kavin-sa/ContractForge/actions/runs/47616301908). The first container build lacked less, causing 24 upstream pager regressions. The generator now installs less in both images. The passing run includes those tests.
 
 ## Tools and assumptions
 
-OpenAI ChatGPT and Codex assisted with development, packaging and documentation. The factory and verifier run without model calls or API keys. Runtime components include Python, Git, pytest, Click, Harbor and Docker. The walkthrough records local generation and static validation. Docker run evidence must be supplied separately.
+OpenAI ChatGPT and Codex assisted with development, packaging and documentation. The factory and verifier run without model calls or API keys. Runtime components include Python, Git, pytest, Click, Harbor and Docker. The walkthrough records local generation and static validation. The Docker logs complement the recorded local walkthrough.
 
 The source repository uses the BSD-3-Clause license. Each task records this license, repository URL and full starting commit. The generated tests use local inputs.
 
