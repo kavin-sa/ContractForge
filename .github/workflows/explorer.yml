@@ -34,6 +34,23 @@ jobs:
                   assert "increase across fields" in page.locator("#trace").inner_text()
                   page.locator("#expression").fill("-3..1/2,4,7..12/3")
                   page.locator("#traceForm button").click()
+                  if width == 1440:
+                      context = browser.new_context(viewport={"width": 1280, "height": 820}, record_video_dir="recordings", record_video_size={"width":1280,"height":820})
+                      demo = context.new_page()
+                      demo.goto(Path("demo/index.html").resolve().as_uri())
+                      demo.wait_for_timeout(2600)
+                      for name, inputs in [("IntIncreasing", ["-3..1/2,4,7..12/3","1..3,3"]), ("IntRuns", ["7,07,3,7"]), ("BoolConsensus", ["yes,1,true"]), ("FloatBounds", ["-1.5,4"]), ("StringHistogram", ["red,blue,red,green"])]:
+                          demo.get_by_role("button", name=name, exact=True).click()
+                          for raw in inputs:
+                              field=demo.locator("#expression")
+                              field.fill("")
+                              field.press_sequentially(raw,delay=95)
+                              demo.locator("#traceForm button").click()
+                              demo.wait_for_timeout(2500)
+                      demo.locator("summary").first.click()
+                      demo.locator("#brief").scroll_into_view_if_needed()
+                      demo.wait_for_timeout(2300)
+                      context.close()
                   tasks = page.locator("#nav button")
                   assert tasks.count() == 5
                   for button in tasks.all():
@@ -69,5 +86,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: explorer-previews
-          path: studio-*.png
+          path: |
+            studio-*.png
+            recordings/*.webm
 
