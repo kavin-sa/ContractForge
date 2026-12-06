@@ -26,6 +26,14 @@ jobs:
                   errors = []
                   page.on("pageerror", lambda err: errors.append(str(err)))
                   page.goto(Path("demo/index.html").resolve().as_uri())
+                  page.locator("#expression").fill("-4..2/3,5")
+                  page.locator("#traceForm button").click()
+                  assert "4 emitted values" in page.locator("#trace").inner_text()
+                  page.locator("#expression").fill("0..3,3")
+                  page.locator("#traceForm button").click()
+                  assert "increase across fields" in page.locator("#trace").inner_text()
+                  page.locator("#expression").fill("-3..1/2,4,7..12/3")
+                  page.locator("#traceForm button").click()
                   tasks = page.locator("#nav button")
                   assert tasks.count() == 5
                   for button in tasks.all():
@@ -39,6 +47,7 @@ jobs:
                   assert page.locator("#brief").is_visible()
                   page.locator("summary").first.click()
                   assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                  page.get_by_role("button", name="IntIncreasing").click()
                   page.screenshot(path=f"explorer-{width}-midnight.png", full_page=True)
                   page.locator("#theme").click()
                   assert page.locator("#theme").get_attribute("aria-pressed") == "true"
@@ -50,3 +59,4 @@ jobs:
         with:
           name: explorer-previews
           path: explorer-*.png
+

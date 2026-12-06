@@ -11,7 +11,7 @@ The factory parses annotated exports in Click's types module. A runtime probe ch
 | Feature | Behavior that distinguishes it |
 | --- | --- |
 | BoolConsensus | Converts aliases and rejects disagreement among Boolean values |
-| IntIncreasing | Preserves input order and rejects duplicates or descending steps |
+| IntIncreasing | Compiles signed, inclusive strided ranges into an ordered tuple, enforces a total expansion budget and supports Click option errors |
 | FloatBounds | Enforces arity, finiteness and bound order, then computes the span |
 | StringHistogram | Aggregates counts across the sequence while preserving first appearance |
 | IntRuns | Counts consecutive equal converted integers and preserves separate runs |
@@ -22,7 +22,7 @@ All tasks exercise Click parameter types. The generator currently uses a finite 
 
 The verifier compares pytest outcomes with both manifests using node IDs. Any failed regression or missing required regression pass yields zero. With regressions intact, the reward is the fraction of required feature tests that pass. A missing feature ID yields zero. Baseline and reference evaluations run in separate clean archives in the local verifier harness. Its mutation checks exercise an incorrect return value and an intentionally failing regression check.
 
-Run `python verifier_trials.py` to reproduce local scores. Docker validation uses the workflow in `.github/workflows/harbor.yml`. It invokes Harbor 0.25.0 once per task and agent, asserts the expected rewards, and retains job artifacts. All ten trials completed with the expected rewards. See [the matrix](evidence/harbor-matrix.json) and [the Docker logs](https://github.com/kavin-sa/ContractForge/actions/runs/47616301908). The first container build lacked less, causing 24 upstream pager regressions. The generator now installs less in both images. The passing run includes those tests.
+Run `python verifier_trials.py` to reproduce local scores. Docker validation uses the workflow in `.github/workflows/harbor.yml`. It invokes Harbor 0.25.0 once per task and agent, asserts the expected rewards, and retains job artifacts. All ten trials completed with the expected rewards. See [the matrix](evidence/harbor-matrix.json) and [the Docker logs](https://github.com/kavin-sa/ContractForge/actions/runs/47623042332). The first container build lacked less, causing 24 upstream pager regressions. The generator now installs less in both images. The passing run includes those tests.
 
 ## Tools and assumptions
 
@@ -32,4 +32,4 @@ The source repository uses the BSD-3-Clause license. Each task records this lice
 
 ## Upstream behavior comparison
 
-At upstream snapshot 08b803cf32ceb2ae6a772c62d5da42757a897d44, the built-in BoolParamType parses one token. BoolConsensus additionally checks agreement across tokens. IntRange and FloatRange constrain individual numeric values. IntIncreasing checks ordering between successive values and FloatBounds computes a span between two finite values. StringParamType converts an individual string. Tuple converts a fixed number of positional components and preserves their values. StringHistogram aggregates repeated tokens across the input, while IntRuns aggregates adjacent equal integers. This review covers the built-in parameter types at that snapshot. External plugins and subsequent upstream changes were outside the comparison.
+At upstream snapshot 08b803cf32ceb2ae6a772c62d5da42757a897d44, the built-in BoolParamType parses one token. BoolConsensus additionally checks agreement across tokens. IntRange and FloatRange constrain individual numeric values. IntIncreasing compiles a comma-delimited range grammar and checks ordering across emitted values and FloatBounds computes a span between two finite values. StringParamType converts an individual string. Tuple converts a fixed number of positional components and preserves their values. StringHistogram aggregates repeated tokens across the input, while IntRuns aggregates adjacent equal integers. This review covers the built-in parameter types at that snapshot. External plugins and subsequent upstream changes were outside the comparison.
