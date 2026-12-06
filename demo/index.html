@@ -60,7 +60,7 @@ function selectTask(name){
  for(const row of trials.filter(r=>r.task===name.toLowerCase())){const label=row.agent==='nop'?'Baseline':'Reference';const tile=element('div','','score');tile.append(element('small',label+' reward'),element('b',row.reward.toFixed(1)));get('scores').append(tile);const check=element('div','','check');check.append(element('b',label+' feature tests'),element('span',row.pytest[1]));get('checks').append(check);if(row.agent==='oracle'){const reg=element('div','','check');reg.append(element('b','Reference regression suite'),element('span',row.pytest[0]));get('checks').append(reg)}}
  for(const b of get('nav').children)b.setAttribute('aria-pressed',String(b.textContent===name));execute();
 }
-for(const [name,info] of Object.entries(catalog)){const b=element('button',name);b.dataset.icon=info[2];b.onclick=()=>selectTask(name);get('nav').append(b)}
+for(const [name,info] of Object.entries(catalog)){const b=element('button',name);b.dataset.icon=info[2];b.setAttribute('aria-label',name);b.onclick=()=>selectTask(name);get('nav').append(b)}
 get('choice').onchange=()=>{if(get('choice').value){get('expression').value=get('choice').value;execute()}};
 get('expression').oninput=()=>{get('choice').value='';get('result').textContent='';get('trace').textContent='Input changed. Run input to update the preview.'};
 get('traceForm').onsubmit=e=>{e.preventDefault();execute()};
