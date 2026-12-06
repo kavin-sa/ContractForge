@@ -1,0 +1,32 @@
+name: Import verified project history
+on:
+  push:
+    paths: ['publication.bundle.b64']
+    branches: [main]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Import the verified publication branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          base64 -d publication.bundle.b64 > /tmp/project.bundle
+          git bundle verify /tmp/project.bundle
+          git fetch /tmp/project.bundle publication
+          test "$(git rev-parse FETCH_HEAD)" = "6a61863663d5fa48e38bc580ea22f8a447c8536e"
+          git config user.name 'ContractForge development'
+          git config user.email contractforge@localhost
+          git merge --allow-unrelated-histories --no-ff --no-commit -s ours FETCH_HEAD
+          git checkout 6a61863663d5fa48e38bc580ea22f8a447c8536e -- .
+          git rm publication.bundle.b64
+          git commit -m 'Publish ContractForge with milestone history'
+          git push origin HEAD:main
+          gh workflow run harbor.yml --ref main
