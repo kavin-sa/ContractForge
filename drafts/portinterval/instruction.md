@@ -1,0 +1,1 @@
+In pallets/click at 8b19813f2bfca99f1018a587a8cf54fc959f2e5d, expose click.PortInterval as a ParamType subclass with a zero-argument constructor. Accept two ASCII decimal ports separated by two dots. Return an inclusive (low, high) tuple when 1 <= low <= high <= 65535. Raise click.BadParameter for malformed strings and non-string input to convert.

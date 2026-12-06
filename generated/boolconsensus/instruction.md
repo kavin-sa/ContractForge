@@ -1,0 +1,1 @@
+In pallets/click at 8b19813f2bfca99f1018a587a8cf54fc959f2e5d, expose click.BoolConsensus as a ParamType subclass with a zero-argument constructor. Split a string on commas, reject empty fields, convert each field with click.BOOL, then return the common value and reject disagreement. Raise click.BadParameter for malformed strings and non-string input to convert.

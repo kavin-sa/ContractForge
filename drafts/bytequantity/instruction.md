@@ -1,0 +1,1 @@
+In pallets/click at 8b19813f2bfca99f1018a587a8cf54fc959f2e5d, expose click.ByteQuantity as a ParamType subclass with a zero-argument constructor. Accept ASCII decimal digits followed by B, KiB or MiB. Return the byte count using powers of 1024. Suffix matching is case sensitive. Raise click.BadParameter for malformed strings and non-string input to convert.

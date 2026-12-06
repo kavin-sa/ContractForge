@@ -1,0 +1,6 @@
+schema_version = "1.4"
+artifacts = ["/app/src/click"]
+[task]
+name = "contractforge/escapedlist"
+[verifier]
+environment_mode = "separate"

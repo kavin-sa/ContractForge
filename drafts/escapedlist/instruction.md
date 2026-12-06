@@ -1,0 +1,1 @@
+In pallets/click at 8b19813f2bfca99f1018a587a8cf54fc959f2e5d, expose click.EscapedList as a ParamType subclass with a zero-argument constructor. Split on unescaped commas, including empty fields. Backslash escapes comma or backslash. Reject any other escape and a trailing backslash. Return a tuple. Raise click.BadParameter for malformed strings and non-string input to convert.

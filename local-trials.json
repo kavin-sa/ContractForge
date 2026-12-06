@@ -1,0 +1,72 @@
+{
+  "BoolConsensus": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "6 failed in 0.11s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.14s"
+    }
+  },
+  "IntIncreasing": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "6 failed in 0.10s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "6 passed in 0.03s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.73s"
+    }
+  },
+  "FloatBounds": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "8 failed in 0.13s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "8 passed in 0.03s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.03s"
+    }
+  },
+  "StringHistogram": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "6 failed in 0.10s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.61s"
+    }
+  },
+  "IntRuns": {
+    "baseline_feature": {
+      "code": 1,
+      "summary": "6 failed in 0.13s"
+    },
+    "reference_feature": {
+      "code": 0,
+      "summary": "6 passed in 0.03s"
+    },
+    "reference_regression": {
+      "code": 0,
+      "summary": "1991 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.11s"
+    }
+  }
+}

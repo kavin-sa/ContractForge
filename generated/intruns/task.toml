@@ -1,0 +1,11 @@
+schema_version = "1.4"
+artifacts = ["/app/src/click"]
+[task]
+name = "contractforge/intruns"
+[verifier]
+environment_mode = "separate"
+
+[metadata]
+repository = "https://github.com/pallets/click"
+base_commit = "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+license = "BSD-3-Clause"
