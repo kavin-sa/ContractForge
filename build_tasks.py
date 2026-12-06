@@ -40,7 +40,6 @@ def build():
         write(root,'solution/solve.sh','#!/bin/sh\nset -eu\ncd /app\ngit apply /solution/reference.patch\n')
         write(root,'tests/test_feature.py',f'import click\nimport pytest\n\n@pytest.mark.parametrize("raw, expected", {list(good.items())!r})\ndef test_valid(raw, expected):\n    assert click.{name}().convert(raw,None,None) == expected\n\n@pytest.mark.parametrize("raw", {bad+[42]!r})\ndef test_invalid(raw):\n    with pytest.raises(click.BadParameter): click.{name}().convert(raw,None,None)\n')
         write(root,'environment/Dockerfile',f'FROM python:3.12.16\nRUN git clone https://github.com/pallets/click.git /app && git -C /app checkout --detach {PIN}\nWORKDIR /app\nRUN pip install pytest==9.2.0 -e .\n')
-        write(root,'tests/test.sh','#!/bin/sh\nset -eu\ncd /app\nmkdir -p /logs/verifier\necho 0 > /logs/verifier/reward.txt\npython -m pytest -q /tests/test_feature.py && python -m pytest -q tests && echo 1 > /logs/verifier/reward.txt\n')
         write(root,'tests/Dockerfile',(root/'environment/Dockerfile').read_text() + 'COPY . /tests/\n')
         write(root,'task.toml',f'schema_version = "1.4"\nartifacts = ["/app/src/click"]\n[task]\nname = "contractforge/{name.lower()}"\n[verifier]\nenvironment_mode = "separate"\n')
 
@@ -52,6 +51,7 @@ def build():
         ids=[f'test_feature.py::{test}[{i}]' for test,count in [('test_valid',len(good)),('test_invalid',len(bad)+1)] for i in range(count)]
         write(root,'tests/fail_to_pass.json',json.dumps(ids,indent=2))
         write(root,'tests/pass_to_pass.json',baseline_ids)
+        write(root,'tests/grade_task.py',Path('grade_task.py').read_text())
         write(root,'tests/test.sh',Path('verifier.sh').read_text())
         with (root/'task.toml').open('a') as meta:
             meta.write(f'\n[metadata]\nrepository = "https://github.com/pallets/click"\nbase_commit = "{PIN}"\nlicense = "BSD-3-Clause"\n')
