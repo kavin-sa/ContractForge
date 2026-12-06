@@ -1,0 +1,24 @@
+{
+  "boolconsensus": {
+    "baseline": 0.0,
+    "reference": 1.0
+  },
+  "floatbounds": {
+    "baseline": 0.0,
+    "reference": 1.0
+  },
+  "intincreasing": {
+    "baseline": 0.0,
+    "reference": 1.0
+  },
+  "intruns": {
+    "baseline": 0.0,
+    "reference": 1.0,
+    "mutated_feature": 0.5,
+    "mutated_regression": 0.0
+  },
+  "stringhistogram": {
+    "baseline": 0.0,
+    "reference": 1.0
+  }
+}
