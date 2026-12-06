@@ -49,6 +49,27 @@ def build():
             needle=')\ndef '+test
             path.write_text(text.replace(needle,', ids='+repr([str(i) for i in range(len(items))])+needle))
         ids=[f'test_feature.py::{test}[{i}]' for test,count in [('test_valid',len(good)),('test_invalid',len(bad)+1)] for i in range(count)]
+        if name == "IntIncreasing":
+            integration = """
+from click.testing import CliRunner
+
+def test_command_option():
+    @click.command()
+    @click.option("--plan", type=click.IntIncreasing())
+    def command(plan):
+        click.echo(repr(plan))
+    runner = CliRunner()
+    valid = runner.invoke(command, ["--plan", "-2..4/3,7"])
+    assert valid.exit_code == 0 and valid.output.strip() == "(-2, 1, 4, 7)"
+    invalid = runner.invoke(command, ["--plan", "1..3,3"])
+    assert invalid.exit_code == 2 and "--plan" in invalid.output
+
+def test_exact_capacity():
+    assert click.IntIncreasing().convert("1..4096", None, None) == tuple(range(1, 4097))
+"""
+            with (root / 'tests/test_feature.py').open('a') as stream:
+                stream.write(integration)
+            ids.extend(["test_feature.py::test_command_option", "test_feature.py::test_exact_capacity"])
         write(root,'tests/fail_to_pass.json',json.dumps(ids,indent=2))
         write(root,'tests/pass_to_pass.json',baseline_ids)
         write(root,'tests/grade_task.py',Path('grade_task.py').read_text())

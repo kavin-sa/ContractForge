@@ -1,8 +1,21 @@
 [
   "test_feature.py::test_valid[0]",
+  "test_feature.py::test_valid[1]",
+  "test_feature.py::test_valid[2]",
+  "test_feature.py::test_valid[3]",
   "test_feature.py::test_invalid[0]",
   "test_feature.py::test_invalid[1]",
   "test_feature.py::test_invalid[2]",
   "test_feature.py::test_invalid[3]",
-  "test_feature.py::test_invalid[4]"
+  "test_feature.py::test_invalid[4]",
+  "test_feature.py::test_invalid[5]",
+  "test_feature.py::test_invalid[6]",
+  "test_feature.py::test_invalid[7]",
+  "test_feature.py::test_invalid[8]",
+  "test_feature.py::test_invalid[9]",
+  "test_feature.py::test_invalid[10]",
+  "test_feature.py::test_invalid[11]",
+  "test_feature.py::test_invalid[12]",
+  "test_feature.py::test_command_option",
+  "test_feature.py::test_exact_capacity"
 ]

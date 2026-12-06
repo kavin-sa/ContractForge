@@ -3,6 +3,7 @@ import ast
 from collections import Counter
 from pathlib import Path
 import click
+from range_policy import increasing_policy
 
 # Each policy describes an operation over converted values.
 POLICIES = [
@@ -34,6 +35,9 @@ def specs(repo):
             if type(probe) is typ: break
         else: raise ValueError(f"No source converter supports {typ}")
         name = symbol.title()+suffix
+        if suffix == "Increasing":
+            yield increasing_policy(name, symbol)
+            continue
         body = ("from itertools import groupby\nfrom collections import Counter\nimport math\n"
                 "fields = value.split(',')\nif all(fields):\n"
                 f"    values = [{symbol}.convert(field,param,ctx) for field in fields]\n"

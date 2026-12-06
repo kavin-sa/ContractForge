@@ -1,6 +1,6 @@
 --- a/src/click/types.py
 +++ b/src/click/types.py
-@@ -1420,3 +1420,16 @@
+@@ -1420,3 +1420,26 @@
      default: str
      range: str
      required: str
@@ -9,13 +9,23 @@
 +    name = "intincreasing"
 +    def convert(self, value, param, ctx):
 +        if isinstance(value, str):
-+            from itertools import groupby
-+            from collections import Counter
-+            import math
-+            fields = value.split(',')
-+            if all(fields):
-+                values = [INT.convert(field,param,ctx) for field in fields]
-+                if all(a < b for a,b in zip(values,values[1:])): return tuple(values)
++            import re
++            pattern = re.compile(r"([+-]?[0-9]+)(?:\.\.([+-]?[0-9]+)(?:/([0-9]+))?)?")
++            result = []
++            for field in value.split(","):
++                match = pattern.fullmatch(field.strip())
++                if match is None:
++                    self.fail("Expected an integer or start..end/stride", param, ctx)
++                start = INT.convert(match[1], param, ctx)
++                end = INT.convert(match[2], param, ctx) if match[2] is not None else start
++                stride = INT.convert(match[3], param, ctx) if match[3] is not None else 1
++                if stride < 1 or end < start or (result and result[-1] >= start):
++                    self.fail("Plan must increase with a positive stride", param, ctx)
++                count = (end - start) // stride + 1
++                if count > 4096 - len(result):
++                    self.fail("Plan exceeds 4096 values", param, ctx)
++                result.extend(range(start, end + 1, stride))
++            return tuple(result)
 +        self.fail("Invalid value", param, ctx)
 --- a/src/click/__init__.py
 +++ b/src/click/__init__.py
